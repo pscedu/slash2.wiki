@@ -71,8 +71,8 @@ Steps a user would take to use the file system:
 
 1. user on client.org runs slauth_init (random example below)
 
-	$ slauth_init rbudden@SITE.ORG --slashuser=rmbudden \
-	  --grant="node*.cluster.org" --time=24h
+    $ slauth_init rbudden@SITE.ORG --slashuser=rmbudden \
+      --grant="node*.cluster.org" --time=24h
 
 1. user enters their Kerberos password
 1. Kerberos is contacted and user is given a ticket
@@ -101,18 +101,18 @@ Steps a user would take to use the file system:
 
 This might be for data encryption such as:
 
-	$ slauth request-key
+    $ slauth request-key
 
 * (slauthd approves grant, issues a new encryption key)
 * ...
 * job runs
 * ...
 
-	$ slauth revoke-key
+    $ slauth revoke-key
 
 (slauthd revokes encryption key)
 
-	$ slauth_revoke_grant
+    $ slauth revoke-grant
 
 (slauthd revokes access grant from computational nodes since job is
 finished)
