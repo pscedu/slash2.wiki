@@ -19,4 +19,4 @@ Funded in part by:<br />
 
 ***
 
-&copy; [Pittsburgh Supercomputing Center](http://www.psc.edu/)
+[![PSC](psc.svg)](http://www.psc.edu/)
