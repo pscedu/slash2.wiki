@@ -7,7 +7,7 @@
  * [Deployment](DocDeploy)
  * [Administration](DocAdmin)
  * [Internals](DocInternals)
-* [Blog](Blog)
+* [Development Blog](Blog)
 * [FAQ](FAQ)
 * [Contact](Contact)
 
