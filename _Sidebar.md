@@ -1,11 +1,11 @@
 # SLASH2
 * [News](News)
 * Documentation
- * [Papers](DocumentationPapers)
- * [Installation](DocumentationInstallation)
- * [Configuration](DocumentationConfiguration)
- * [Deployment](DocumentationDeployment)
- * [Administration](DocumentationAdministration)
+ * [Papers](DocPapers)
+ * [Installation](DocInstall)
+ * [Configuration](DocConfig)
+ * [Deployment](DocDeployment)
+ * [Administration](DocAdmin)
 * [Development](Development)
 * [Blog](Blog)
 * [FAQ](FAQ)
