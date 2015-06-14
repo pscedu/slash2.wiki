@@ -9,7 +9,6 @@
 * [Development]()
  * [Blog]()
  * [Mailing lists]()
- * [Bug tracker]()
 * [FAQ]()
 * [Contact]()
 
