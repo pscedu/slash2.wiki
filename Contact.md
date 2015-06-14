@@ -7,7 +7,7 @@ The SLASH2 file system is developed by [PSC](http://www.psc.edu/)’s [Advanced 
 
 A mailing list is available featuring technical discussion and support:
 
-* [slash2-devel@psc.edu]()
+* [slash2-devel@psc.edu](https://lists.psc.edu/mailman/listinfo/slash2-devel)
 
 ## Internet Relay Chat
 
