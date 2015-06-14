@@ -16,3 +16,7 @@
 Funded in part by:<br />
 ![NARA](nara.svg)<br />
 ![NS](nsf.svg)
+
+***
+
+&copy; [Pittsburgh Supercomputing Center](http://www.psc.edu/)
