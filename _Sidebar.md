@@ -4,7 +4,7 @@
  * [Papers](DocPapers)
  * [Installation](DocInstall)
  * [Configuration](DocConfig)
- * [Deployment](DocDeployment)
+ * [Deployment](DocDeploy)
  * [Administration](DocAdmin)
 * [Development](Development)
 * [Blog](Blog)
