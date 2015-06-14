@@ -16,7 +16,6 @@
 * [xml version10 ](DocIOLease)
 * [xml version10 ](DocIOSBackends)
 * [xml version10 ](DocIOSystems)
-* [Internals Documentation](DocInternals)
 * [6232011  pauln](DocMDFSRecovery)
 * [xml version10 ](DocNet)
 * [Papers](DocPapers)
