@@ -42,4 +42,4 @@ More information is available in our [white paper](paper.pdf).
 
 ## Technical System Architecture
 
-Visual diagrams are available highlighting the design of the various SLASH2 components.
+[Visual diagrams](diag) are available highlighting the design of the various SLASH2 components.
