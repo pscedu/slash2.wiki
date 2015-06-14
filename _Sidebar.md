@@ -6,7 +6,7 @@
  * [Configuration](DocConfig)
  * [Deployment](DocDeploy)
  * [Administration](DocAdmin)
-* [Development](Development)
+ * [Internals](DocInternals)
 * [Blog](Blog)
 * [FAQ](FAQ)
 * [Contact](Contact)
