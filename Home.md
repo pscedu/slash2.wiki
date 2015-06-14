@@ -1,3 +1,5 @@
+<link rel='stylesheet' href='styles.css' type='text/css' />
+
 # SLASH2 File System
 
 ## Overview
