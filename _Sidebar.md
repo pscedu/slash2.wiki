@@ -1,7 +1,7 @@
 # SLASH2
 * [News](News)
-* [Download](Download)
-* [Documentation](Documentation)
+* Documentation
+ * [Papers](DocumentationPapers)
  * [Installation](DocumentationInstallation)
  * [Configuration](DocumentationConfiguration)
  * [Deployment](DocumentationDeployment)
