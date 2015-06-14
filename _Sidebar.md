@@ -1,16 +1,15 @@
 # SLASH2
-* [News]()
-* [Download]()
-* [Documentation]()
- * [Installation]()
- * [Configuration]()
- * [Deployment]()
- * [Administration]()
-* [Development]()
- * [Blog]()
- * [Mailing lists]()
-* [FAQ]()
-* [Contact]()
+* [News](News)
+* [Download](Download)
+* [Documentation](Documentation)
+ * [Installation](DocumentationInstallation)
+ * [Configuration](DocumentationConfiguration)
+ * [Deployment](DocumentationDeployment)
+ * [Administration](DocumentationAdministration)
+* [Development](Development)
+* [Blog](Blog)
+* [FAQ](FAQ)
+* [Contact](Contact)
 
 ***
 
