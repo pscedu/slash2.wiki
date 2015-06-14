@@ -22,7 +22,7 @@ Replication is often done manually instead of being handled by the system accord
 
 The current toolset of choices storage system administrators have is often at a level and interface too high or too low which gives researchers either too much or not enough control over this data management.
 
-High level data management interfaces (from GridFTP to scp) are built on top of the storage system and completely externalize operations such as replica management.
+High level data management interfaces (from GridFTP to `scp`) are built on top of the storage system and completely externalize operations such as replica management.
 This places the burden of learning interfaces to utilize these features as well as monitoring failed transfers and retries on the user.
 Also, users vie for network performance against other activity.
 As a result, network resources are often under or over utilized.
