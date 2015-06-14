@@ -4,9 +4,9 @@ all:
 		echo "# Internals Documentation";			\
 		echo;							\
 		for i in Doc*; do					\
-			printf "* [$${i%.md}](";			\
+			printf '* [';					\
 			head -n 1 $$i | sed 's/# //' |			\
 			    tr -dc 'A-Z0-9a-z ';			\
-			echo ')';					\
+			echo "]($${i%.md})";				\
 		done							\
 	}> DocInternals.md
