@@ -1,3 +1,5 @@
+[![PSC](psc.svg)](http://www.psc.edu/)
+
 # SLASH2
 * [News](News)
 * Documentation
@@ -16,7 +18,3 @@
 Funded in part by:<br />
 ![NARA](nara.svg)<br />
 ![NS](nsf.svg)
-
-***
-
-[![PSC](psc.svg)](http://www.psc.edu/)
