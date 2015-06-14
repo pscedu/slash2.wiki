@@ -12,3 +12,9 @@
  * [Bug tracker]()
 * [FAQ]()
 * [Contact]()
+
+***
+
+Funded in part by:<br />
+![NARA](nara.svg)<br />
+![NS](nsf.svg)
