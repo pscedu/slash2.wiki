@@ -17,4 +17,4 @@
 
 Funded in part by:<br />
 ![NARA](nara.svg)<br />
-![NS](nsf.svg)
+![NSF](nsf.svg)
