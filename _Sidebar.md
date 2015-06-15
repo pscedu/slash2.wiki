@@ -1,4 +1,4 @@
-[![PSC](psc.svg)](http://www.psc.edu/)
+[![PSC](//raw.githubusercontent.com/wiki/pscedu/slash2/psc.svg)](http://www.psc.edu/)
 
 # SLASH2
 * [News](News)
@@ -16,5 +16,5 @@
 ***
 
 Funded in part by:<br />
-![NARA](nara.jpg)<br />
-![NSF](nsf.svg)
+[![NARA](https://raw.githubusercontent.com/wiki/pscedu/slash2/nara.jpg)](http://nara.gov/)<br />
+[![NSF](https://raw.githubusercontent.com/wiki/pscedu/slash2/nsf.svg)](http://nsf.gov)
