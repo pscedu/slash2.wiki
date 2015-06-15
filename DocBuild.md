@@ -1,191 +1,127 @@
-<?xml version="1.0" ?>
-<!DOCTYPE xdc PUBLIC "-//PSC//XDC//EN" "http://www.psc.edu/~yanovich/xml/xdc.dtd">
-<!-- $Id$ -->
+# Building SLASH2
 
-<xdc xmlns:oof="http://www.psc.edu/~yanovich/xsl/oof-1.0">
-	<title>SLASH2 Software Installation</title>
+## Overview
 
-	<oof:header size="1">SLASH2 Software Installation</oof:header>
+This document will refer to subdirectories relative to the root of the
+SLASH2 top-level source code directory.
 
-	<oof:header size="2">Overview</oof:header>
+Local customization may be necessary to adapt the code base for a
+specific machine/deployment environment.
+Such global customizations can be added to `mk/local.mk`:
 
-	<oof:p>
-		This document will refer to subdirectories relative to the root of
-		the SLASH2 top-level source code directory.
-	</oof:p>
+	$ cat mk/local.mk
+	DEVELPATHS=0			# disable developer knobs
+	INST_BASE=/usr/local		# defaults to /usr/psc
 
-	<oof:p>
-		Local customization may be necessary to adapt the code base for a
-		specific machine/deployment environment.
-		Such global customizations can be added to
-		<oof:tt>mk/local.mk</oof:tt>:
-	</oof:p>
-	<oof:pre class='code'>
-<oof:span class='prompt_meta'>$</oof:span> cat mk/local.mk
-DEVELPATHS=0			# disable developer knobs
-INST_BASE=/usr/local		# defaults to /usr/psc
-</oof:pre>
+By default, `INST_BASE` defaults to `/usr/psc`, so it may be desirable
+to add `/usr/psc/bin` and `/usr/psc/sbin` to `$PATH` and `/usr/psc/man`
+to `$MANPATH`, etc.
 
-	<oof:p>
-		By default, <oof:tt>INST_BASE</oof:tt> defaults to
-		<oof:tt>/usr/psc</oof:tt>, so it may be desirable to add
-		<oof:tt>/usr/psc/bin</oof:tt> and <oof:tt>/usr/psc/sbin</oof:tt> to
-		your <oof:tt>$PATH</oof:tt> and <oof:tt>/usr/psc/man</oof:tt> to
-		your <oof:tt>$MANPATH</oof:tt>, etc.
-	</oof:p>
+Next, select which components of the SLASH2 software will be necessary
+for the deployment.
+By default, all of the MDS, I/O, and client components are built.
+If any of these components is not necessary, you can create local
+settings to override the build process by specifying only which
+components should be built in `slash2/mk/local.mk`.
 
-	<oof:p>
-		Next, select which components of the SLASH2 software will be
-		necessary for your deployment.
-		By default, all of the MDS, I/O, and client components are built.
-		If any of these components is not necessary, you can create local
-		settings to override the build process by specifying only which
-		components should be built in
-		<oof:tt>slash2/mk/local.mk</oof:tt>.
-	</oof:p>
-	<oof:p>
-		For example, to disable building of the MDS, specify only
-		<oof:tt>ion</oof:tt> and <oof:tt>cli</oof:tt> in
-		<oof:tt>local.mk</oof:tt>:
-	</oof:p>
-	<oof:pre class='code'>
-<oof:span class='prompt_meta'>$</oof:span> echo "SLASH_MODULES= ion cli" &gt; slash2/mk/local.mk
-</oof:pre>
-	<oof:p>
-		Also, to enable the installer to pick up the SLASH2 configuration
-		file:
-	</oof:p>
-	<oof:pre class='code'>
-<oof:span class='prompt_meta'>$</oof:span> echo "SLCFGV=config/<oof:strong>$mysite.slcfg</oof:strong>:<oof:strong>/usr/local/my/inst/dir</oof:strong>" &gt; slash2/mk/local.mk
-</oof:pre>
+For example, to disable building of the MDS, specify only `ion` and
+`cli` in `local.mk`:
 
-	<oof:header size="2">Compilation Prerequisites</oof:header>
+	$ echo "SLASH_MODULES= ion cli" > slash2/mk/local.mk
 
-	<oof:header size="3">Required by all components</oof:header>
-	<oof:list type="LIST_UN">
-		<oof:list-item>
-			<oof:link href='http://www.gnu.org/software/make'>GNU make</oof:link></oof:list-item>
-		<oof:list-item>
-			<oof:link href='http://directory.fsf.org/project/libgcrypt/'>libgcrypt</oof:link></oof:list-item>
-		<oof:list-item>pkg-config</oof:list-item>
-		<oof:list-item>yacc (Berekely yacc is known to work)</oof:list-item>
-		<oof:list-item>lex (flex is known to work)</oof:list-item>
-	</oof:list>
+Also, to enable the installer to pick up the SLASH2 configuration file:
 
-	<oof:header size="4">MDS-specific</oof:header>
-	<oof:list type="LIST_UN">
-		<oof:list-item>libaio is required by zfs-fuse.</oof:list-item>
-		<oof:list-item>OpenSSL is required by zfs-fuse.</oof:list-item>
-		<oof:list-item>
-			<oof:link href='http://www.scons.org/'>scons</oof:link> is
-			required to build zfs-fuse.
-		</oof:list-item>
-		<oof:list-item>sqlite3 is required.</oof:list-item>
-		<oof:list-item>
-			<oof:link href='http://zfs-fuse.net/'>zfs-fuse</oof:link>
-			is packaged within our repository and is built through our
-			framework when the MDS component is enabled.
-			</oof:list-item>
-	</oof:list>
+	$ echo "SLCFGV=config/$MYSITE.slcfg:/usr/local/my/inst/dir" > slash2/mk/local.mk
 
-	<oof:header size="4">Client-specific</oof:header>
-	<oof:list type="LIST_UN">
-		<oof:list-item>ncurses</oof:list-item>
-		<oof:list-item>
-			<oof:link href='http://fuse.sourceforge.net/'>FUSE</oof:link> is
-			also packaged within our repository and can be built with:
-			<oof:pre class='code'>
-<oof:span class='prompt_meta'>$</oof:span> cd distrib/fuse
-<oof:span class='prompt_meta'>$</oof:span> ./configure
-<oof:span class='prompt_meta'>$</oof:span> make
-<oof:span class='prompt_meta'>#</oof:span> make install
-</oof:pre>
+## Dependencies
 
-			<oof:p>
-				If it is not possible to install our packaged version of FUSE, you
-				may reuse the one available on your system.  Just specify the
-				location of <oof:tt>fuse.pc</oof:tt> in
-				<oof:tt>$PROJ_ROOT/mk/local.mk</oof:tt>:
-			</oof:p>
-			<oof:pre class='code'>
-<oof:span class='prompt_meta'>$</oof:span> echo 'PKG_CONFIG_PATH=/usr/local/fuse' >> mk/local.mk
-</oof:pre>
-			<oof:p>
-				We package a version to attempt to reduce potential bugs in
-				various versions and patches in the wild, but it should not be
-				strictly necessary to use ours.
-			</oof:p>
-		</oof:list-item>
-	</oof:list>
+Most dependencies require the "development" version of the following
+packages.
 
-	<oof:header size="4">Building instructions</oof:header>
+### All components (MDS, CLI, IOD)
 
-	<oof:p>
-		Finally, build the SLASH2 software with <oof:tt>gmake</oof:tt>:
-	</oof:p>
-	<oof:pre class='code'>
-<oof:span class='prompt_meta'>$</oof:span> make build
-<oof:span class='prompt_meta'>#</oof:span> make install
-</oof:pre>
+* [GNU make](http://www.gnu.org/software/make)
+* [libgcrypt](http://directory.fsf.org/project/libgcrypt/)
+* pkg-config
+* byacc (Berkeley yacc is known to work)
+* lex (GNU flex is known to work)
+* ncurses
 
-	<oof:p>
-		Note: SLASH2 actually requires <oof:tt>gmake</oof:tt> to build, so
-		make sure this command is specifically used on systems such as BSD
-		that don't default to GNU make.
-	</oof:p>
+### MDS-specific
 
-	<oof:p>
-		If the build finished without errors, congratulations on compiling
-		the SLASH2 system source code!
-		All files will install into <oof:tt>/usr/psc</oof:tt>.
-		Administrators may now proceed with a SLASH2 deployment by
-		consulting the <oof:link href='/mdoc.pwl?q=sladm;sect=7'>configuration
-		and deployment documentation</oof:link>.
-	</oof:p>
+* slashd (the SLASH2 MDS daemon) requires zfs-fuse, which is included in
+  the SLASH2 distribution.
+ * libaio is needed by zfs-fuse.
+ * OpenSSL is needed by zfs-fuse.
+ * [scons](http://www.scons.org/) is needed to build zfs-fuse.
+* sqlite3
 
-	<oof:p>
-		If errors were encountered, feel free to gripe, providing error
-		details and operating system information and version, to the
-		<oof:link href='/contact.pwl#mlist'>development mailing
-			list</oof:link>.
-	</oof:p>
+### CLI-specific
 
-	<oof:header size="4">System reconfiguration</oof:header>
-	<oof:p>
-		SLASH2 uses a compatibility discovery system similar to
-		<oof:tt>autoconf</oof:tt> and the <oof:tt>./configure</oof:tt>
-		scripts offered by many common open source software projects.
-		This configuration is automatically generated before the first
-		compilation and regenerated subsequently based on heuristics when
-		something on the build host has changed.
-	</oof:p>
-	<oof:p>
-		In the case of missing system packages, or updated system packages,
-		etc. when it is necessary to reperform this configuration probe
-		(such as when <oof:tt>./configure</oof:tt> would need to be rerun),
-		this configuration can be cleared so that it will be redone by
-		removing the file
-		<oof:tt>mk/gen-localdefs-${hostname}-pickle.mk</oof:tt>.
-	</oof:p>
+* [FUSE](http://fuse.sourceforge.net/) is also packaged within the
+  SLASH2 distribution repository and can be built with:
 
-	<oof:header size="3">Recompiling/Upgrading</oof:header>
+	$ cd distrib/fuse
+	$ ./configure
+	$ make
+	$ sudo make install
 
-	<oof:p>
-		Updating a SLASH2 checkout via Subversion must be executed from the
-		top-level projects directory to ensure any changes made in common
-		libraries outside the SLASH2 source root are also fetched:
-	</oof:p>
-	<oof:pre class='code'>
-<oof:span class='prompt_meta'>$</oof:span> make up
-</oof:pre>
+  If it is not possible to install the FUSE included in the SLASH2
+  distribution, the version provided by the system will be adequate.
+  It is simply recommended as the one in SLASH2 is the latest and
+  reduces chances of incompatibilities/bugs from older versions or
+  vendor modifications.
+  In this case, specify the location of `fuse.pc` in
+  `$PROJ_ROOT/mk/local.mk`:
 
-	<oof:p>
-		After source modifications have been made, whether manually or after
-		pulling updates, recompile the suite:
-	</oof:p>
-	<oof:pre class='code'>
-<oof:span class='prompt_meta'>$</oof:span> make build
-<oof:span class='prompt_meta'>#</oof:span> make install
-</oof:pre>
+	$ echo 'PKG_CONFIG_PATH=/usr/local/fuse' >> mk/local.mk
 
-</xdc>
+## Building instructions
+
+Finally, build the SLASH2 software with `gmake`:
+
+	$ make build
+	$ sudo make install
+
+Note: SLASH2 actually requires `gmake` to build, so make sure this
+command is specifically used on systems such as BSD that don't default
+to GNU make.
+
+If the build finished without errors, congratulations on compiling the
+SLASH2 system source code!
+All files will install into `/usr/psc`.
+Administrators may now proceed with a SLASH2 deployment by consulting
+`sladm(7)`.
+
+If errors were encountered, feel free to gripe, providing error details
+and operating system information and version, to the [development
+mailing list](Contact).
+
+### System reconfiguration
+
+SLASH2 uses a compatibility discovery system similar to `autoconf` and
+the `./configure` scripts offered by many common open source software
+projects.
+This configuration is automatically generated before the first
+compilation and regenerated subsequently based on heuristics when
+something on the build host has changed.
+
+In the case of missing system packages, or updated system packages, etc.
+when it is necessary to re-perform this configuration probe (such as when
+`./configure` would need to be rerun), this configuration can be cleared
+so that it will be redone by removing the file
+`mk/gen-localdefs-${hostname}-pickle.mk`.
+
+## Recompiling/Upgrading
+
+Updating a SLASH2 checkout via Subversion must be executed from the
+top-level projects directory to ensure any changes made in common
+libraries outside the SLASH2 source root are also fetched:
+
+	$ make up
+
+After source modifications have been made, whether manually or after
+pulling updates, recompile the suite:
+
+	$ make build
+	$ sudo make install

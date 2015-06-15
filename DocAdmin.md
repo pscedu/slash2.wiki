@@ -1,1 +1,1 @@
-# Adminstering SLASH2
+# Administering SLASH2
