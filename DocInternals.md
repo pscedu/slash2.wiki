@@ -11,7 +11,7 @@
 * [sliod IOP Handling](DocIODaemon)
 * [Binding bmaps to IO servers](DocIOLease)
 * [Exploratory IOS Backends](DocIOSBackends)
-* [IO system typestitle](DocIOSystems)
+* [IO system types](DocIOSystems)
 * [MDS File System Recovery](DocMDFSRecovery)
 * [Networking stack and configuration](DocNet)
 * [Remote Procedure Calls RPC](DocRPC)

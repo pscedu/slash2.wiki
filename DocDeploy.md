@@ -3,211 +3,157 @@
 ## Overview
 
 To run an instance of SLASH2, you need to configure three types of
-services: metadata service (<ref sect='8'>slashd</ref>), I/O service
-(<ref sect='8'>sliod</ref>), and client service
-(<ref sect='8'>mount_slash</ref>).
-The <ref sect='7'>sladm</ref> manual provides a good overview of how
-to deploy each service type.
-Basically, there are three major steps to configure a SLASH2
-deployment:
+services: metadata service (`slashd(8)`), I/O service (`sliod(8)`), and
+client service (`mount_slash(8)`).
+The `sladm(7)` manual provides a good overview of how to deploy each
+service type.
+Basically, there are three major steps to configure a SLASH2 deployment:
 
-<oof:list>
-<oof:list-item>
-A metadata server (MDS) machine must be set up to run the SLASH2
-MDS service provided by the daemon
-<ref sect='8'>slashd</ref>.
-This service requires a ZFS pool (zpool) to store data.
-Before operation, the zpool must be formatted with
-<ref sect='8'>slmkfs</ref>.
-In addition, a journal file is needed for the MDS daemon to track
-on-going operations.
-</oof:list-item>
-<oof:list-item>
-At least one I/O node must be set up that will run
-<ref sect='8'>sliod</ref>.
-`sliod` can contribute any existing POSIX file
-system to the SLASH2 network it is a member of after formatting
-with <ref sect='8'>slmkfs</ref>.
-The formatting process simply creates a directory hierarchy that
-`sliod` will operate under.
-</oof:list-item>
-<oof:list-item>
-At least one client service must be set up that will run
-<ref sect='8'>mount_slash</ref>.
-</oof:list-item>
-</oof:list>
+* A metadata server (MDS) machine must be set up to run the SLASH2 MDS
+  service provided by the daemon `slashd(8)`.
+  This service requires a ZFS pool (zpool) to store data.
+  Before operation, the zpool must be formatted with `slmkfs(8)`.
+  In addition, a journal file is needed for the MDS daemon to track
+  on-going operations.
+* At least one I/O node must be set up that will run `sliod(8)`.
+  `sliod` can contribute any existing POSIX file system to the SLASH2
+  network it is a member of after formatting with `slmkfs(8)`.
+  The formatting process simply creates a directory hierarchy that
+  `sliod` will operate under.
+* At least one client service must be set up that will run
+  `mount_slash(8)`.
 
-<oof:header size="2">Starting the MDS</oof:header>
+## MDS
 
-Command-line flags, runtime files, environment variables, etc. are
-all described in <ref sect='8'>slashd</ref>.
+### Starting slashd
+
+Command-line flags, runtime files, environment variables, etc. are all
+described in `slashd(8)`.
 A wrapper script is provided in the distribution that monitors and
-restarts `slashd` upon failure and compiles and sends
-bug reports when problems arise in operation.
+restarts `slashd` upon failure and compiles and sends bug reports when
+problems arise in operation.
 
-
-Modify the file `pfl/utils/daemon/pfl_daemon.cfg`
-and add configuration sections for the deployment.
-
+Modify the file `pfl/utils/daemon/pfl_daemon.cfg` and add configuration
+sections for the deployment.
 
 Finally, launch the MDS:
 
-<oof:pre>
-<oof:span class='prompt_hostname'>mds# slashd.sh
-</oof:pre>
+	mds# slashd.sh
 
-<oof:header size="3">Controlling `slashd`</oof:header>
+## Controlling live operation of `slashd`
 
-<ref sect='8'>slmctl</ref> serves as the interface to the running
-<ref sect='8'>slashd</ref> process, providing administrators with
-numerous options to query parameters and control behavior.
-A simple peer connections query is a good way to test general
-service availibility:
+`slmctl(8)` serves as the interface to the running `slashd(8)` process,
+providing administrators with numerous options to query parameters and
+control behavior.
+A simple peer connections query is a good way to test general service
+availibility:
 
-<oof:pre>
-<oof:span class='prompt_hostname'>mds$ slmctl -sc
-resource                                     host type     flags stvrs txcr #ref
-================================================================================
-XWFS
-  xwfs_psc_ios7_0                  sense7.psc.edu serial   -OM-- 19149    8    0
-  xwfs_tacc_0                       129.114.32.90 serial   -OM-- 19150    8    0
-  xwfs_tacc_1                       129.114.32.91 serial   -OM-- 19150    8    0
-  xwfs_tacc_2                       129.114.32.92 serial   -OM-- 19150    8    0
-  xwfs_tacc_3                       129.114.32.93 serial   --M-- 19150    8    0
-clients
-  _                    firehose2.psc.teragrid.org          -O---     0    8    2
-</oof:pre>
+	mds$ slmctl -sc
+	resource                                     host type     flags stvrs txcr #ref
+	================================================================================
+	XWFS
+	  xwfs_psc_ios7_0                  sense7.psc.edu serial   -OM-- 19149    8    0
+	  xwfs_tacc_0                       129.114.32.90 serial   -OM-- 19150    8    0
+	  xwfs_tacc_1                       129.114.32.91 serial   -OM-- 19150    8    0
+	  xwfs_tacc_2                       129.114.32.92 serial   -OM-- 19150    8    0
+	  xwfs_tacc_3                       129.114.32.93 serial   --M-- 19150    8    0
+	clients
+			       firehose2.psc.teragrid.org          -O---     0    8    2
 
+The above command lists the clients and I/O servers connected to the MDS
+and also demonostrates the basic health of the MDS.
 
-The above command lists the clients and I/O servers connected to the
-MDS and also demonostrates the basic health of the MDS.
+## zfs and zpool
 
+Once the MDS is operational, the `zfs(8)` and `zpool(8)` commands may be
+used for any necessary pool adminstration:
 
-<oof:header size="3">zfs and zpool</oof:header>
+	mds# zfs get compressratio
+	NAME            PROPERTY       VALUE  SOURCE
+	xwfs_test       compressratio  3.28x  -
+	xwfs_test@test  compressratio  3.04x  -
 
-Once the MDS is operational, the <ref sect='8'>zfs</ref> and
-<ref sect='8'>zpool</ref> commands may be used for any necessary
-pool adminstration:
+	mds# zpool iostat
+		      capacity     operations    bandwidth
+	pool        alloc   free   read  write   read  write
+	----------  -----  -----  -----  -----  -----  -----
+	xwfs_test   1001M   148G      3      0  7.69K  7.23K
 
-<oof:pre>
-<oof:span class='prompt_hostname'>mds# zfs get compressratio
-NAME            PROPERTY       VALUE  SOURCE
-xwfs_test       compressratio  3.28x  -
-xwfs_test@test  compressratio  3.04x  -
+	mds# zpool scrub xwfs_test
+	mds# zfs send xwfs_test@test &gt; /local/xwfs_test@test.zstream
 
-<oof:span class='prompt_hostname'>mds# zpool iostat
-       capacity     operations    bandwidth
-pool        alloc   free   read  write   read  write
-----------  -----  -----  -----  -----  -----  -----
-xwfs_test   1001M   148G      3      0  7.69K  7.23K
+## The SLASH2 I/O service (`sliod`)
 
-<oof:span class='prompt_hostname'>mds# zpool scrub xwfs_test
-<oof:span class='prompt_hostname'>mds# zfs send xwfs_test@test &gt; /local/xwfs_test@test.zstream
-</oof:pre>
+### Starting sliod
 
-<oof:header size="2">Running the SLASH2 I/O service (`sliod`)</oof:header>
+Prior to starting `sliod(8)` on an I/O server, make sure the following
+items are available:
 
-Prior to starting <ref sect='8'>sliod</ref> on an I/O server, make
-sure the following items are available:
-
-<oof:list>
-<oof:list-item>
-the SLASH2 deployment configuration file, usually
-`/etc/slcfg`
-</oof:list-item>
-<oof:list-item>
-the SLASH2 deployment daemon list file, usually
-`/usr/local/pfl_daemon.cfg`
-</oof:list-item>
-<oof:list-item>
-the SLASH2 deployment secret communication key, usually
-`/var/lib/slash/authbuf.key`, which is
-automatically generated by the MDS or may be done so manually by
-<ref sect='8'>slkeymgt</ref>
-</oof:list-item>
-<oof:list-item>
-formatted storage area that will be contributed to the SLASH2
-deployment network.
-`sliod` can serve any POSIX file system to the
-SLASH2 network as long as the resource has been formatted with
-<ref sect='8'>slmkfs</ref>.
-</oof:list-item>
-</oof:list>
+* the SLASH2 deployment configuration file, usually `/etc/slcfg`
+* the SLASH2 deployment daemon list file, usually
+  `/usr/local/pfl_daemon.cfg`
+* the SLASH2 deployment secret communication key, usually
+  `/var/lib/slash/authbuf.key`, which is automatically generated by the
+  MDS or may be done so manually by `slkeymgt(8)`
+* formatted storage area that will be contributed to the SLASH2
+  deployment network.
+  `sliod` can serve any POSIX file system to the SLASH2 network as long
+  as the resource has been formatted with `slmkfs(8)`.
 
 Launch the I/O service:
 
-<oof:pre>
-<oof:span class='prompt_hostname'>io# sliod.sh
-</oof:pre>
+	io# sliod.sh
 
-<oof:header size="3">Controlling `sliod`</oof:header>
+### Controlling live operation of `sliod`
 
-Similar to <ref sect='8'>slmctl</ref>, <ref sect='8'>sliod</ref> has
-its own control interface program: <ref sect='8'>slictl</ref>.
-A similar basic `sliod` daemon health and connection
-status inquiry may be performed:
+Similar to `slmctl(8)`, `sliod(8)` has its own control interface
+program: `slictl(8)`.
+A similar basic `sliod` daemon health and connection status inquiry may
+be performed:
 
-<oof:pre>
-<oof:span class='prompt_hostname'>io$ slictl -sc
-resource                                    host type      flags stvrs txcr #ref
-================================================================================
-XWFS
-  xwfs_mds                         citron.psc.edu mds      -O--P 19111    8    0
-  xwfs_tacc_0                       129.114.32.90 serial   -----     0    0    0
-  xwfs_tacc_1                       129.114.32.91 serial   -----     0    0    0
-  xwfs_tacc_2                       129.114.32.92 serial   -----     0    0    0
-  xwfs_tacc_3                       129.114.32.93 serial   -----     0    0    0
-</oof:pre>
+	io$ slictl -sc
+	resource                                    host type      flags stvrs txcr #ref
+	================================================================================
+	XWFS
+	  xwfs_mds                         citron.psc.edu mds      -O--P 19111    8    0
+	  xwfs_tacc_0                       129.114.32.90 serial   -----     0    0    0
+	  xwfs_tacc_1                       129.114.32.91 serial   -----     0    0    0
+	  xwfs_tacc_2                       129.114.32.92 serial   -----     0    0    0
+	  xwfs_tacc_3                       129.114.32.93 serial   -----     0    0    0
 
-<oof:header size="2">Running the client service `mount_slash`</oof:header>
+## The SLASH2 Client Service `mount_slash`
 
-Identical to the <ref sect='8'>sliod</ref> prerequisites, prior to
-starting <ref sect='8'>mount_slash</ref> on a client machine, make
-sure the following items are available:
+## Start `mount_slash`
 
-<oof:list>
-<oof:list-item>
-the SLASH2 deployment configuration file, usually
-`/etc/slcfg`
-</oof:list-item>
-<oof:list-item>
-the SLASH2 deployment daemon list file, usually
-`/usr/local/pfl_daemon.cfg`
-</oof:list-item>
-<oof:list-item>
-the SLASH2 deployment secret communication key, usually
-`/var/lib/slash/authbuf.key`
-</oof:list-item>
-<oof:list-item>
-the attachment mount point (e.g. `mkdir /s2`)
-</oof:list-item>
-</oof:list>
+Identical to the `sliod(8)` prerequisites, prior to starting
+`mount_slash(8)` on a client machine, make sure the following items are
+available:
 
+* the SLASH2 deployment configuration file, usually `/etc/slcfg`
+* the SLASH2 deployment daemon list file, usually
+  `/usr/local/pfl_daemon.cfg`
+* the SLASH2 deployment secret communication key, usually
+  `/var/lib/slash/authbuf.key`
+* the attachment mount point (e.g. `mkdir /s2`)
 
 Launch the client service:
 
-<oof:pre>
-<oof:span class='prompt_hostname'>client# mount_slash.sh
-</oof:pre>
+	client# mount_slash.sh
 
-<oof:header size="3">Controlling `mount_slash`</oof:header>
+### Controlling `mount_slash`
 
-Like <ref sect='8'>slmctl</ref> and <ref sect='8'>slictl</ref>, an
-analogous command <ref sect='8'>msctl</ref> is provided to control
-live operation of <ref sect='8'>mount_slash</ref>.
-Again, a connection status request can be used to check connectivity
-to peers and basic client service health:
+Like `slmctl(8)` and `slictl(8)`, an analogous command `msctl(8)` is
+provided to control live operation of `mount_slash(8)`.
+Again, a connection status request can be used to check connectivity to
+peers and basic client service health:
 
-<oof:pre>
-<oof:span class='prompt_hostname'>client$ msctl -sc
-resource                                    host type      flags stvrs txcr #ref
-================================================================================
-XWFS
-  xwfs_mds                         citron.psc.edu mds      -O--- 19111    8  601
-  xwfs_psc_ios7_0                  sense7.psc.edu serial   ----- 19149    8    0
-  xwfs_tacc_0                       129.114.32.90 serial   -O--- 19150    8    0
-  xwfs_tacc_1                       129.114.32.91 serial   -O--- 19150    8    0
-  xwfs_tacc_2                       129.114.32.92 serial   -O--- 19150    8    0
-  xwfs_tacc_3                       129.114.32.93 serial   -O--- 19150    8    0
-</oof:pre>
-</xdc>
+	client$ msctl -sc
+	resource                                    host type      flags stvrs txcr #ref
+	================================================================================
+	XWFS
+	  xwfs_mds                         citron.psc.edu mds      -O--- 19111    8  601
+	  xwfs_psc_ios7_0                  sense7.psc.edu serial   ----- 19149    8    0
+	  xwfs_tacc_0                       129.114.32.90 serial   -O--- 19150    8    0
+	  xwfs_tacc_1                       129.114.32.91 serial   -O--- 19150    8    0
+	  xwfs_tacc_2                       129.114.32.92 serial   -O--- 19150    8    0
+	  xwfs_tacc_3                       129.114.32.93 serial   -O--- 19150    8    0
