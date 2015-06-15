@@ -16,5 +16,5 @@
 ***
 
 Funded in part by:<br />
-![NARA](nara.svg)<br />
+![NARA](nara.jpg)<br />
 ![NSF](nsf.svg)
