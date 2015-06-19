@@ -8,3 +8,5 @@ japanese university distributed WAN file system
 beegfs
 ibrix
 sector
+https://www.egnyte.com/online-storage/local-cloud-features.html
+

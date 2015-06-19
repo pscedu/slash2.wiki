@@ -1,8 +1,9 @@
 # Bmap metadata, management, and user data CRCs
 
-When a client issues a read or write command, an RPC to the MDS is made
-requesting the bmap for the associated file region.
-This document describes the metadata processes involved when handling a
+When a client issues a read or write command, an RPC (`SRMT_GETBMAP`,
+defined in `slash2/include/slashrpc.h`) is made to the MDS requesting
+the bmap for the associated file region.
+This document describes the metadata operation involved when handling a
 bmap request from the client.
 
 ## Bmap generations
@@ -11,16 +12,16 @@ A bmap has its generation number bumped:
 
 * when it receives a CRC update from an ION and has at least one other
   `VALID` state in its replica table.
-  The other replicas made obsolete by the update are marked as `GARBAGE`
-  for reclamation.
+  Any other replicas made obsolete by the update are marked as `GARBAGE`
+  and queued into the upsch (Update Scheduler) for reclamation.
 
   It should be noted that only one ION may send CRC updates for a bmap.
-  This ION is serially chosen by the MDS, so long as this bmap &harr;
+  This ION is serially chosen by the MDS; so as long as this bmap &harr;
   ION association is in place, no other IONs may issue CRC updates to
   the MDS.
 
 * all bmaps past the ptrunc position during partial truncation
-  resolution.
+  resolution have their bgen bumped.
 
 <!--
 At this time I feel that decisions pertaining to bandwidth
@@ -35,9 +36,10 @@ Otherwise, operations such as `touch(1)` will cause an unnecessary log
 operation.
 
 Upon receipt of a `GETBMAP` request, the MDS issues a lease to the
-client used for authenticating I/O activity.
+client used for authorizing I/O activity.
 The bmap cache lookup consists of searching the bmap tree attached to
-each open fcmh for the bmap specified (by numerical ID) in the request.
+each open file (called a "FID cache member handle" or fcmh) for the bmap
+specified (by numerical ID) in the request.
 
 If the same client is re-requesting a lease for the same bmap, a
 "duplicate" lease is issued; this is necessary in the protocol for
@@ -45,71 +47,92 @@ situations when the client loses contact with the MDS but the MDS hasn't
 discovered this situation until the reissued request comes in.
 
 If the bmap already has leases (read or write) to other clients, the
-bmap is degraded into "direct I/O" mode where all clients accessing the
-bmap are forced to perform all I/O without local caching to maintain
-coherency.
+bmap is first degraded into "direct I/O" mode before reply.
+In DIO mode, all clients accessing the bmap are forced to perform all
+I/O without local caching to maintain coherency.
 
 ## Persistent bmap leases
 
 Upon lease issuance, an entry is stored in the MDS persistent operations
-table signifying the lease to rebuild in recovery scenarios.
+table (called the bmap or bia, bmap-ION-assignment, on-disk table or
+"odtable") signifying the lease to rebuild in recovery scenarios.
 During recovery (i.e. after failure), these logs are replayed to
 recreate the MDS's cache.
 
+> There is a proposal to function similar to TCP's 2MSL where, on
+> startup, the MDS ignores all requests concerning bmaps leased from
+> prior instances.
+> This strategy would require strict coherence among load-balanced MDS
+> peers so clients don't stall and/or automatic re-requesting of leases
+> once the connection to the failed MDS has been re-established.
+
 While the bmap is being paged in (if it is not already present in the
 MDS memory cache), a placeholder is allocated to prevent reentrant
-page-ins and any additional requesting clients are placed on the
+page-ins and any additional requesting clients will wait on the
 `bcm_waitq` until the bmap has been loaded.
 
-bmaps are fixed size structures.
-To read a specific bmap from an inode's metafile requires the bmap
-index.
-The bmap number multiplied by the bmap ondisk size gives the offset into
-the metafile.
-At this time it should be noted that the metafile file size does not
-accurately reflect the number of bmaps stored in the metafile.
-The file size is used to record the slash2 file's actual size (this is
-done for performance reasons).
+bmaps are fixed size structures, about 1KiB in size, which represent
+128MiB (by default) of user data.
+bmap structures are written into a FID's inode metafile, which is a file
+in the MDFS that corresponds to the FID, such as
+`/deployment_s2md/.slmd/fidns/0/1/2/3/00000000123000_0`.
+This file contains all metadata for the file and for each bmap in the file.
 
-With that in mind, it is possible and likely that bmaps will be read
-from regions of the metafile which have not yet been written.
-In fact, this will happen each time a file is written to for the first
-time.
-So there must be a way to detect when a read bmap is just an array of
-nulls (i.e. bytes read from a non-existent part of the file).
-The null ondisk bmap is not initialized until it must store some real
-data.
-At the time when an ION processes a write for this bmap and sends the
-MDS the bmap's crcs, the MDS is then required to store an initialized
-bmap at the respective index.
+To read a specific bmap from an inode's metafile requires the bmap index
+number, which is simply the offset of file access divided by the bmap
+representation size (again, by default 128MiB).
+Conversely, the bmap index number multiplied by the `bmap_ondisk` size
+plus the starting offset (`SL_BMAP_START_OFF`) gives the offset into the
+metafile.
+
+At the time when an ION processes a write on a bmap and sends the MDS
+the bmap's CRCs, the MDS is then required to store an initialized bmap
+at the respective index in the metafile.
 
 ## Bmap metadata change logging
 
 All modifications to directory inodes, file inodes, and bmaps are
-recorded in a transaction log for replay and MDS replication purposes.
+recorded in a transaction log called the MDS journal, for replay and MDS
+replication purposes.
+This journal (in `pfl/journal.c`) is actually called-up from ZFS
+routines when data modifications are made (e.g. `zfs_write`).
 
-### Overview
+The journal typically sits on a device outside of the MDFS and is
+synchronously written to to ensure data consistency.
+As such, the device should ideally have low-latency write IOPS and
+doesn't need much storage.
+A larger journal requires more time to process after startup and a
+smaller journal limits the number of open transactions that may occur
+simultaneously before blocking new ones until old ones finish.
 
-In normal read-mode, the bmap is retrieved to give the list of IOS
-replicas (client) and the CRC table (ION).
+### Client and ION Operation Overview
+
+In normal read-mode, a bmap read lease request issued by a client also
+retrieves down the file's inode replica table which contains the list of
+IOS replicas where the data resides.
+
+For IONs, a similar `SRMT_BMAPGETCRCS` RPC request is sent via
+`iod_bmap_retrieve()` to load CRCs of data in the bmap.
 The bmap has its own CRC which protects the CRC table and replication
-table against corruption.
+table against silent corruption.
 
 ### File pointer extended past file size
 
 In this case we must create a new bmap on-the-fly with the CRC table
 containing `SL_NULL_CRCs` (i.e. the CRC of a sliver filled with all null
-bytes).
+ytes).
 
 ### Passing hole information to the client
 
-Since the client does not have access to the CRC table, the MDS may
-communicate hole information by first checking to see if the crc for a
-given chunk is equal to `SL_NULL_CRC`.
-If it is then the MDS will set a bit to 0.
-These bits will be put to the client in the `GETBMAP`
-reply and will enable the client to know which chunks of the bmap
-must be retrieved from the ION.
+When CRC updates (CRUDs) are received by the MDS from IOS (which
+accepted WRITEs from clients), the bmap's `bcs_crcstates` are updated
+and toggle on flag `BMAP_SLVR_DATA` signifying this region of the bmap
+is no longer a hole (i.e. filled with zeroes).
+The region size defaults to 1MiB.
+This flag is passed in the GETBMAP RPC as `flags` field as
+`SRM_LEASEBMAPF_DATA` if it is not zeroes.
+The client uses this information to know which chunks of the bmap must
+be retrieved from the ION.
 
 ### Bmap updates
 
@@ -192,7 +215,7 @@ against updates from a previous IOS ownership.
 
 * MDS chooses IOS for a given bmap, CRC updates only come from that IOS.
 
-* This means that we can bulk crc updates up to the size of the bmap
+* This means that we can bulk CRC updates up to the size of the bmap
   (big performance win).
 
 * Journal buffer-side CRCs (pre-write) to guard against IOS failure.
