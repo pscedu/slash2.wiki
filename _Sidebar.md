@@ -1,4 +1,4 @@
-[<img width='180' src='http://slash2.psc.edu/img/psc_logo.svg' alt='PSC' />](http://psc.edu)
+[<img width='180' src='http://pscedu.github.io/slash2/public/psc.svg' alt='PSC' />](http://psc.edu)
 
 # SLASH2
 * [News](News)
