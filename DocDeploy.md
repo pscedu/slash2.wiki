@@ -72,7 +72,7 @@ and also demonostrates the basic health of the MDS.
 Once the MDS is operational, the `zfs(8)` and `zpool(8)` commands may be
 used for any necessary pool adminstration:
 
-```sh
+```
 mds# zfs get compressratio
 NAME            PROPERTY       VALUE  SOURCE
 xwfs_test       compressratio  3.28x  -
@@ -85,7 +85,7 @@ pool        alloc   free   read  write   read  write
 xwfs_test   1001M   148G      3      0  7.69K  7.23K
 
 mds# zpool scrub xwfs_test
-mds# zfs send xwfs_test@test &gt; /local/xwfs_test@test.zstream
+mds# zfs send xwfs_test@test > /local/xwfs_test@test.zstream
 ```
 
 <!-- ` -->

@@ -18,7 +18,7 @@ Here is an example zpool configuration taken from the PSC Data
 SuperCell.
 Here the SLASH2 MDS sits atop two vdevs, each of which is triplicated:
 
-```sh
+```
 mds# zpool status
 pool: arc_s2mds
 state: ONLINE
