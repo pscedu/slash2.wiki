@@ -71,7 +71,7 @@ Steps a user would take to use the file system:
 
 1. user on `client.org` runs `slauth_init` (random example below)
 
-```
+```sh
 $ slauth_init rbudden@SITE.ORG --slashuser=rmbudden \
   --grant="node*.cluster.org" --time=24h
 ```
@@ -106,7 +106,7 @@ revoke auth after the job has finished.
 
 This might be for data encryption such as:
 
-```
+```sh
 $ slauth request-key
 ```
 
@@ -115,13 +115,13 @@ $ slauth request-key
 * job runs
 * ...
 
-```
+```sh
 $ slauth revoke-key
 ```
 
 (`slauthd` revokes encryption key)
 
-```
+```sh
 $ slauth revoke-grant
 ```
 

@@ -38,7 +38,7 @@ sections for the deployment.
 
 Finally, launch the MDS:
 
-```
+```sh
 mds# slashd.sh
 ```
 
@@ -50,7 +50,7 @@ control behavior.
 A simple peer connections query is a good way to test general service
 availibility:
 
-```
+```sh
 mds$ slmctl -sc
 resource                                     host type     flags stvrs txcr #ref
 ================================================================================
@@ -72,7 +72,7 @@ and also demonostrates the basic health of the MDS.
 Once the MDS is operational, the `zfs(8)` and `zpool(8)` commands may be
 used for any necessary pool adminstration:
 
-```
+```sh
 mds# zfs get compressratio
 NAME            PROPERTY       VALUE  SOURCE
 xwfs_test       compressratio  3.28x  -
@@ -110,7 +110,7 @@ items are available:
 
 Launch the I/O service:
 
-```
+```sh
 io# sliod.sh
 ```
 
@@ -121,7 +121,7 @@ program: `slictl(8)`.
 A similar basic `sliod` daemon health and connection status inquiry may
 be performed:
 
-```
+```sh
 io$ slictl -sc
 resource                                    host type      flags stvrs txcr #ref
 ================================================================================
@@ -152,7 +152,7 @@ available:
 
 Launch the client service:
 
-```
+```sh
 client# mount_slash.sh
 ```
 
@@ -165,7 +165,7 @@ provided to control live operation of `mount_slash(8)`.
 Again, a connection status request can be used to check connectivity to
 peers and basic client service health:
 
-```
+```sh
 client$ msctl -sc
 resource                                    host type      flags stvrs txcr #ref
 ================================================================================

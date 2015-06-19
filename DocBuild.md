@@ -9,7 +9,7 @@ Local customization may be necessary to adapt the code base for a
 specific machine/deployment environment.
 Such global customizations can be added to `mk/local.mk`:
 
-```
+```sh
 $ cat mk/local.mk
 DEVELPATHS=0			# disable developer knobs
 INST_BASE=/usr/local		# defaults to /usr/psc
@@ -31,13 +31,13 @@ components should be built in `slash2/mk/local.mk`.
 For example, to disable building of the MDS, specify only `ion` and
 `cli` in `local.mk`:
 
-```
+```sh
 $ echo "SLASH_MODULES= ion cli" > slash2/mk/local.mk
 ```
 
 Also, to enable the installer to pick up the SLASH2 configuration file:
 
-```
+```sh
 $ echo "SLCFGV=config/$MYSITE.slcfg:/usr/local/my/inst/dir" > slash2/mk/local.mk
 ```
 
@@ -69,7 +69,7 @@ packages.
 * [FUSE](http://fuse.sourceforge.net/) is also packaged within the
   SLASH2 distribution repository and can be built with:
 
-  ```
+  ```sh
 $ cd distrib/fuse
 $ ./configure
 $ make
@@ -86,7 +86,7 @@ $ sudo make install
   In this case, specify the location of `fuse.pc` in
   `$PROJ_ROOT/mk/local.mk`:
 
-  ```
+  ```sh
 $ echo 'PKG_CONFIG_PATH=/usr/local/fuse' >> mk/local.mk
 ```
 
@@ -94,7 +94,7 @@ $ echo 'PKG_CONFIG_PATH=/usr/local/fuse' >> mk/local.mk
 
 Finally, build the SLASH2 software with `gmake`:
 
-```
+```sh
 $ make build
 $ sudo make install
 ```
@@ -134,14 +134,14 @@ Updating a SLASH2 checkout via Subversion must be executed from the
 top-level projects directory to ensure any changes made in common
 libraries outside the SLASH2 source root are also fetched:
 
-```
+```sh
 $ make up
 ```
 
 After source modifications have been made, whether manually or after
 pulling updates, recompile the suite:
 
-```
+```sh
 $ make build
 $ sudo make install
 ```

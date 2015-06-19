@@ -18,7 +18,7 @@ Here is an example zpool configuration taken from the PSC Data
 SuperCell.
 Here the SLASH2 MDS sits atop two vdevs, each of which is triplicated:
 
-```
+```sh
 mds# zpool status
 pool: arc_s2mds
 state: ONLINE
@@ -87,7 +87,7 @@ It is recommended to use the global device identifiers listed in
 This may prevent you from accidentally trashing another mounted
 file system.
 
-```
+```sh
 mds# zfs-fuse &amp;&amp; sleep 3
 mds# zpool create -f s2mds_pool mirror /dev/sdX1 /dev/sdX2
 mds# zfs set atime=off s2mds_pool
@@ -100,7 +100,7 @@ mds# pkill zfs-fuse
 Create the journal on a separate device with the UUID output by slmkfs.
 The journal created by this command will be 512MiB.
 
-```
+```sh
 mds# slmkjrnl -f -b /dev/sdJ1 -n 1048576 -u 0x2a8ae931a776366e
 ```
 
@@ -216,7 +216,7 @@ the I/O server.
 The UUID of the file system must be supplied as a parameter.
 Per this example, the following command is run on both ion1 and ion2:
 
-```
+```sh
 io# slmkfs -i -u 0x2a8ae931a776366e -I 0x401:0x6210 /disk
 io$ ls -l /disk/.slmd/
 total 4
