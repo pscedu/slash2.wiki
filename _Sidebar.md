@@ -4,7 +4,7 @@
 * [News](News)
 * Documentation
  * [Papers](DocPapers)
- * [Installation](DocInstall)
+ * [Installation](DocBuild)
  * [Configuration](DocConfig)
  * [Deployment](DocDeploy)
  * [Administration](DocAdmin)
