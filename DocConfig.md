@@ -18,30 +18,32 @@ Here is an example zpool configuration taken from the PSC Data
 SuperCell.
 Here the SLASH2 MDS sits atop two vdevs, each of which is triplicated:
 
-	mds# zpool status
-	pool: arc_s2mds
-	state: ONLINE
-	scrub: none requested
-	config:
+```
+mds# zpool status
+pool: arc_s2mds
+state: ONLINE
+scrub: none requested
+config:
 
-	NAME                                   STATE     READ WRITE CKSUM
-	arc_s2mds                              ONLINE       0     0     0
-	mirror-0                             ONLINE       0     0     0
-	disk/by-id/scsi-35000c50033f6624b  ONLINE       0     0     0
-	disk/by-id/scsi-35000c50033f64b0f  ONLINE       0     0     0
-	disk/by-id/scsi-35000c50033f6439f  ONLINE       0     0     0
-	mirror-1                             ONLINE       0     0     0
-	disk/by-id/scsi-35000c500044205df  ONLINE       0     0     0
-	disk/by-id/scsi-35000c50033ea560b  ONLINE       0     0     0
-	disk/by-id/scsi-35000c50033f63417  ONLINE       0     0     0
+  NAME                                   STATE     READ WRITE CKSUM
+  arc_s2mds                              ONLINE       0     0     0
+    mirror-0                             ONLINE       0     0     0
+      disk/by-id/scsi-35000c50033f6624b  ONLINE       0     0     0
+      disk/by-id/scsi-35000c50033f64b0f  ONLINE       0     0     0
+      disk/by-id/scsi-35000c50033f6439f  ONLINE       0     0     0
+    mirror-1                             ONLINE       0     0     0
+      disk/by-id/scsi-35000c500044205df  ONLINE       0     0     0
+      disk/by-id/scsi-35000c50033ea560b  ONLINE       0     0     0
+      disk/by-id/scsi-35000c50033f63417  ONLINE       0     0     0
 
-	errors: No known data errors
+errors: No known data errors
 
-	mds# zpool iostat
-	capacity     operations    bandwidth
-	pool        alloc   free   read  write   read  write
-	----------  -----  -----  -----  -----  -----  -----
-	arc_s2mds    379G  3.26T    493     70  2.52M   351K
+mds# zpool iostat
+	      capacity     operations    bandwidth
+pool        alloc   free   read  write   read  write
+----------  -----  -----  -----  -----  -----  -----
+arc_s2mds    379G  3.26T    493     70  2.52M   351K
+```
 
 ### Metadata storage requirements
 
@@ -85,18 +87,24 @@ It is recommended to use the global device identifiers listed in
 This may prevent you from accidentally trashing another mounted
 file system.
 
-	mds# zfs-fuse &amp;&amp; sleep 3
-	mds# zpool create -f s2mds_pool mirror /dev/sdX1 /dev/sdX2
-	mds# zfs set atime=off s2mds_pool
-	mds# zfs set compression=lz4 s2mds_pool
-	mds# slmkfs -I $site_id:$resource_id /s2mds_pool
-	The UUID of the pool is 0x2a8ae931a776366e
-	mds# pkill zfs-fuse
+```
+mds# zfs-fuse &amp;&amp; sleep 3
+mds# zpool create -f s2mds_pool mirror /dev/sdX1 /dev/sdX2
+mds# zfs set atime=off s2mds_pool
+mds# zfs set compression=lz4 s2mds_pool
+mds# slmkfs -I $site_id:$resource_id /s2mds_pool
+The UUID of the pool is 0x2a8ae931a776366e
+mds# pkill zfs-fuse
+```
 
 Create the journal on a separate device with the UUID output by slmkfs.
 The journal created by this command will be 512MiB.
 
-	mds# slmkjrnl -f -b /dev/sdJ1 -n 1048576 -u 0x2a8ae931a776366e
+```
+mds# slmkjrnl -f -b /dev/sdJ1 -n 1048576 -u 0x2a8ae931a776366e
+```
+
+<!-- ` -->
 
 ## Network configuration
 
@@ -122,14 +130,16 @@ As configured here, the port used by the file system's TCP connections
 will be 989 (non-privileged ports are allowed).
 The LNET network identifier for the TCP network is `tcp1`.
 Any clients or servers with interfaces on the 192.168 network will match
-the rule '192.168.*.*' and be configured on the `tcp1` network.
+the rule `192.168.*.*` and be configured on the `tcp1` network.
 Hosts with InfininBand interfaces on the `10.0.0.*` network will be
 configured on the `sdp0` network.
 
-	set zpool_name="s2mds_pool";
-	set fsuuid="2a8ae931a776366e";
-	set port=989;
-	set nets="tcp1 192.168.*.*; sdp0 10.0.0.*";
+```
+set zpool_name="s2mds_pool";
+set fsuuid="2a8ae931a776366e";
+set port=989;
+set nets="tcp1 192.168.*.*; sdp0 10.0.0.*";
+```
 
 ### Configuring a SLASH2 site
 
@@ -139,48 +149,52 @@ wide-area.
 the distribution may be used as guides.
 Here we'll do a walk through of a simple site configuration.
 
-	set zpool_name="s2mds_pool";
-	set fsuuid="2a8ae931a776366e";
-	set port=989;
-	set nets="tcp1 192.168.*.*; sdp0 10.0.0.*";
-	set pref_mds="mds1@MYSITE";
-	set pref_ios="ion1@MYSITE";
+```
+set zpool_name="s2mds_pool";
+set fsuuid="2a8ae931a776366e";
+set port=989;
+set nets="tcp1 192.168.*.*; sdp0 10.0.0.*";
+set pref_mds="mds1@MYSITE";
+set pref_ios="ion1@MYSITE";
 
-	site @MYSITE {
-		site_desc = "test SLASH2 site configuration";
-		site_id   = 1;
+site @MYSITE {
+	site_desc = "test SLASH2 site configuration";
+	site_id   = 1;
 
-		# MDS resource #
-		resource mds1 {
-			desc = "my metadata server";
-			type = mds;
-			id   = 0;
-			# `nids' should be the IP or hostname of your MDS node.
-			# It should be on the network specified in the variable `nets'
-			# variable above.
-			nids = 192.168.0.100;
-			# `journal' must be the device formatted above.
-			journal = /dev/sdJ1;
-		}
-
-		resource ion1 {
-			desc = "I/O server 1";
-			type = standalone_fs;
-			id   = 1;
-			nids = 192.168.0.101, 10.0.0.1;
-			# 'fsroot' points to the storage mounted on the I/O server
-			# which is to be used by SLASH2
-			fsroot = /disk;
-		}
-
-		resource ion2 {
-			desc = "I/O server 2";
-			type = standalone_fs;
-			id   = 2;
-			nids = 192.168.0.102, 10.0.0.2;
-			fsroot = /disk;
-		}
+	# MDS resource #
+	resource mds1 {
+		desc = "my metadata server";
+		type = mds;
+		id   = 0;
+		# `nids' should be the IP or hostname of your MDS node.
+		# It should be on the network specified in the variable `nets'
+		# variable above.
+		nids = 192.168.0.100;
+		# `journal' must be the device formatted above.
+		journal = /dev/sdJ1;
 	}
+
+	resource ion1 {
+		desc = "I/O server 1";
+		type = standalone_fs;
+		id   = 1;
+		nids = 192.168.0.101, 10.0.0.1;
+		# 'fsroot' points to the storage mounted on the I/O server
+		# which is to be used by SLASH2
+		fsroot = /disk;
+	}
+
+	resource ion2 {
+		desc = "I/O server 2";
+		type = standalone_fs;
+		id   = 2;
+		nids = 192.168.0.102, 10.0.0.2;
+		fsroot = /disk;
+	}
+}
+```
+
+<!-- ` -->
 
 Note that the `pref_mds` and `pref_ios` global values have been filled
 in based on the names specified in the site.
@@ -202,10 +216,12 @@ the I/O server.
 The UUID of the file system must be supplied as a parameter.
 Per this example, the following command is run on both ion1 and ion2:
 
-	io# slmkfs -i -u 0x2a8ae931a776366e -I 0x401:0x6210 /disk
-	io$ ls -l /disk/.slmd/
-	total 4
-	drwx------ 3 root root 4096 Jun 18 15:10 2a8ae931a776366e
+```
+io# slmkfs -i -u 0x2a8ae931a776366e -I 0x401:0x6210 /disk
+io$ ls -l /disk/.slmd/
+total 4
+drwx------ 3 root root 4096 Jun 18 15:10 2a8ae931a776366e
+```
 
 Once completed, the directory `/disk/.slmd` should appear which contains
 a subdirectory named for the UUID.

@@ -62,25 +62,29 @@ close to the router level or on the router.
 
 ### Example
 
-* assume a kerb realm "SITE.ORG"
+* assume a kerb realm `SITE.ORG`
 * assume a compute cluster `cluster.org` with nodes
   `node1.cluster.org`, `node2.cluster.org`, etc.
 * assume a client machine `client.org`
 
 Steps a user would take to use the file system:
 
-1. user on client.org runs `slauth_init` (random example below)
+1. user on `client.org` runs `slauth_init` (random example below)
 
-	$ slauth_init rbudden@SITE.ORG --slashuser=rmbudden \
-	--grant="node*.cluster.org" --time=24h
+```
+$ slauth_init rbudden@SITE.ORG --slashuser=rmbudden \
+  --grant="node*.cluster.org" --time=24h
+```
+
+<!-- ` -->
 
 1. user enters their Kerberos password
 1. Kerberos is contacted and user is given a ticket
-1. the ticket is sent to slauthd which tells slauthd that the user is
-   allowed to access the file system from the local client and that the
-   user is allowed to setup grants for access
-1. slauthd approves grants for user on node1.cluster.org,
-   node2.cluster.org, etc.
+1. the ticket is sent to `slauthd` which tells `slauthd` that the user
+   is allowed to access the file system from the local client and that
+   the user is allowed to setup grants for access
+1. `slauthd` approves grants for user on `node1.cluster.org`,
+   `node2.cluster.org`, etc.
 1. grants are sent to `slaccd` (`slaccd` knows user is allowed file
    system access from `node*.cluster.org` for 24 hours using the
    username rmbudden [not necessarily the same Kerberos principle
@@ -89,7 +93,7 @@ Steps a user would take to use the file system:
 1. computation job tries to write to slash
 1. SLASH2 mount asks `slaccd` if it's permitted to write to the file
    system
-1. slaccd looks up grants for user and approves I/O on the node for
+1. `slaccd` looks up grants for user and approves I/O on the node for
    specified time (insert possible `slauthd` contact to obtain Kerberos
    credentials)
 1. approval is cached on the client mount
@@ -102,18 +106,24 @@ revoke auth after the job has finished.
 
 This might be for data encryption such as:
 
-	$ slauth request-key
+```
+$ slauth request-key
+```
 
 * (slauthd approves grant, issues a new encryption key)
 * ...
 * job runs
 * ...
 
-	$ slauth revoke-key
+```
+$ slauth revoke-key
+```
 
 (`slauthd` revokes encryption key)
 
-	$ slauth revoke-grant
+```
+$ slauth revoke-grant
+```
 
 (`slauthd` revokes access grant from computational nodes since job is
 finished)

@@ -9,9 +9,13 @@ Local customization may be necessary to adapt the code base for a
 specific machine/deployment environment.
 Such global customizations can be added to `mk/local.mk`:
 
-	$ cat mk/local.mk
-	DEVELPATHS=0			# disable developer knobs
-	INST_BASE=/usr/local		# defaults to /usr/psc
+```
+$ cat mk/local.mk
+DEVELPATHS=0			# disable developer knobs
+INST_BASE=/usr/local		# defaults to /usr/psc
+```
+
+<!-- ` -->
 
 By default, `INST_BASE` defaults to `/usr/psc`, so it may be desirable
 to add `/usr/psc/bin` and `/usr/psc/sbin` to `$PATH` and `/usr/psc/man`
@@ -27,11 +31,15 @@ components should be built in `slash2/mk/local.mk`.
 For example, to disable building of the MDS, specify only `ion` and
 `cli` in `local.mk`:
 
-	$ echo "SLASH_MODULES= ion cli" > slash2/mk/local.mk
+```
+$ echo "SLASH_MODULES= ion cli" > slash2/mk/local.mk
+```
 
 Also, to enable the installer to pick up the SLASH2 configuration file:
 
-	$ echo "SLCFGV=config/$MYSITE.slcfg:/usr/local/my/inst/dir" > slash2/mk/local.mk
+```
+$ echo "SLCFGV=config/$MYSITE.slcfg:/usr/local/my/inst/dir" > slash2/mk/local.mk
+```
 
 ## Dependencies
 
@@ -61,10 +69,14 @@ packages.
 * [FUSE](http://fuse.sourceforge.net/) is also packaged within the
   SLASH2 distribution repository and can be built with:
 
-	$ cd distrib/fuse
-	$ ./configure
-	$ make
-	$ sudo make install
+  ```
+$ cd distrib/fuse
+$ ./configure
+$ make
+$ sudo make install
+```
+
+  <!-- ` -->
 
   If it is not possible to install the FUSE included in the SLASH2
   distribution, the version provided by the system will be adequate.
@@ -74,14 +86,18 @@ packages.
   In this case, specify the location of `fuse.pc` in
   `$PROJ_ROOT/mk/local.mk`:
 
-	$ echo 'PKG_CONFIG_PATH=/usr/local/fuse' >> mk/local.mk
+  ```
+$ echo 'PKG_CONFIG_PATH=/usr/local/fuse' >> mk/local.mk
+```
 
 ## Building instructions
 
 Finally, build the SLASH2 software with `gmake`:
 
-	$ make build
-	$ sudo make install
+```
+$ make build
+$ sudo make install
+```
 
 Note: SLASH2 actually requires `gmake` to build, so make sure this
 command is specifically used on systems such as BSD that don't default
@@ -118,10 +134,14 @@ Updating a SLASH2 checkout via Subversion must be executed from the
 top-level projects directory to ensure any changes made in common
 libraries outside the SLASH2 source root are also fetched:
 
-	$ make up
+```
+$ make up
+```
 
 After source modifications have been made, whether manually or after
 pulling updates, recompile the suite:
 
-	$ make build
-	$ sudo make install
+```
+$ make build
+$ sudo make install
+```

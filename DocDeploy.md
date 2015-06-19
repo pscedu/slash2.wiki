@@ -38,7 +38,9 @@ sections for the deployment.
 
 Finally, launch the MDS:
 
-	mds# slashd.sh
+```
+mds# slashd.sh
+```
 
 ## Controlling live operation of `slashd`
 
@@ -48,17 +50,19 @@ control behavior.
 A simple peer connections query is a good way to test general service
 availibility:
 
-	mds$ slmctl -sc
-	resource                                     host type     flags stvrs txcr #ref
-	================================================================================
-	XWFS
-	  xwfs_psc_ios7_0                  sense7.psc.edu serial   -OM-- 19149    8    0
-	  xwfs_tacc_0                       129.114.32.90 serial   -OM-- 19150    8    0
-	  xwfs_tacc_1                       129.114.32.91 serial   -OM-- 19150    8    0
-	  xwfs_tacc_2                       129.114.32.92 serial   -OM-- 19150    8    0
-	  xwfs_tacc_3                       129.114.32.93 serial   --M-- 19150    8    0
-	clients
-			       firehose2.psc.teragrid.org          -O---     0    8    2
+```
+mds$ slmctl -sc
+resource                                     host type     flags stvrs txcr #ref
+================================================================================
+XWFS
+  xwfs_psc_ios7_0                  sense7.psc.edu serial   -OM-- 19149    8    0
+  xwfs_tacc_0                       129.114.32.90 serial   -OM-- 19150    8    0
+  xwfs_tacc_1                       129.114.32.91 serial   -OM-- 19150    8    0
+  xwfs_tacc_2                       129.114.32.92 serial   -OM-- 19150    8    0
+  xwfs_tacc_3                       129.114.32.93 serial   --M-- 19150    8    0
+clients
+		       firehose2.psc.teragrid.org          -O---     0    8    2
+```
 
 The above command lists the clients and I/O servers connected to the MDS
 and also demonostrates the basic health of the MDS.
@@ -68,19 +72,23 @@ and also demonostrates the basic health of the MDS.
 Once the MDS is operational, the `zfs(8)` and `zpool(8)` commands may be
 used for any necessary pool adminstration:
 
-	mds# zfs get compressratio
-	NAME            PROPERTY       VALUE  SOURCE
-	xwfs_test       compressratio  3.28x  -
-	xwfs_test@test  compressratio  3.04x  -
+```
+mds# zfs get compressratio
+NAME            PROPERTY       VALUE  SOURCE
+xwfs_test       compressratio  3.28x  -
+xwfs_test@test  compressratio  3.04x  -
 
-	mds# zpool iostat
-		      capacity     operations    bandwidth
-	pool        alloc   free   read  write   read  write
-	----------  -----  -----  -----  -----  -----  -----
-	xwfs_test   1001M   148G      3      0  7.69K  7.23K
+mds# zpool iostat
+	      capacity     operations    bandwidth
+pool        alloc   free   read  write   read  write
+----------  -----  -----  -----  -----  -----  -----
+xwfs_test   1001M   148G      3      0  7.69K  7.23K
 
-	mds# zpool scrub xwfs_test
-	mds# zfs send xwfs_test@test &gt; /local/xwfs_test@test.zstream
+mds# zpool scrub xwfs_test
+mds# zfs send xwfs_test@test &gt; /local/xwfs_test@test.zstream
+```
+
+<!-- ` -->
 
 ## The SLASH2 I/O service (`sliod`)
 
@@ -102,7 +110,9 @@ items are available:
 
 Launch the I/O service:
 
-	io# sliod.sh
+```
+io# sliod.sh
+```
 
 ### Controlling live operation of `sliod`
 
@@ -111,15 +121,19 @@ program: `slictl(8)`.
 A similar basic `sliod` daemon health and connection status inquiry may
 be performed:
 
-	io$ slictl -sc
-	resource                                    host type      flags stvrs txcr #ref
-	================================================================================
-	XWFS
-	  xwfs_mds                         citron.psc.edu mds      -O--P 19111    8    0
-	  xwfs_tacc_0                       129.114.32.90 serial   -----     0    0    0
-	  xwfs_tacc_1                       129.114.32.91 serial   -----     0    0    0
-	  xwfs_tacc_2                       129.114.32.92 serial   -----     0    0    0
-	  xwfs_tacc_3                       129.114.32.93 serial   -----     0    0    0
+```
+io$ slictl -sc
+resource                                    host type      flags stvrs txcr #ref
+================================================================================
+XWFS
+  xwfs_mds                         citron.psc.edu mds      -O--P 19111    8    0
+  xwfs_tacc_0                       129.114.32.90 serial   -----     0    0    0
+  xwfs_tacc_1                       129.114.32.91 serial   -----     0    0    0
+  xwfs_tacc_2                       129.114.32.92 serial   -----     0    0    0
+  xwfs_tacc_3                       129.114.32.93 serial   -----     0    0    0
+```
+
+<!-- ` -->
 
 ## The SLASH2 Client Service `mount_slash`
 
@@ -138,7 +152,11 @@ available:
 
 Launch the client service:
 
-	client# mount_slash.sh
+```
+client# mount_slash.sh
+```
+
+<!-- ` -->
 
 ### Controlling `mount_slash`
 
@@ -147,13 +165,15 @@ provided to control live operation of `mount_slash(8)`.
 Again, a connection status request can be used to check connectivity to
 peers and basic client service health:
 
-	client$ msctl -sc
-	resource                                    host type      flags stvrs txcr #ref
-	================================================================================
-	XWFS
-	  xwfs_mds                         citron.psc.edu mds      -O--- 19111    8  601
-	  xwfs_psc_ios7_0                  sense7.psc.edu serial   ----- 19149    8    0
-	  xwfs_tacc_0                       129.114.32.90 serial   -O--- 19150    8    0
-	  xwfs_tacc_1                       129.114.32.91 serial   -O--- 19150    8    0
-	  xwfs_tacc_2                       129.114.32.92 serial   -O--- 19150    8    0
-	  xwfs_tacc_3                       129.114.32.93 serial   -O--- 19150    8    0
+```
+client$ msctl -sc
+resource                                    host type      flags stvrs txcr #ref
+================================================================================
+XWFS
+  xwfs_mds                         citron.psc.edu mds      -O--- 19111    8  601
+  xwfs_psc_ios7_0                  sense7.psc.edu serial   ----- 19149    8    0
+  xwfs_tacc_0                       129.114.32.90 serial   -O--- 19150    8    0
+  xwfs_tacc_1                       129.114.32.91 serial   -O--- 19150    8    0
+  xwfs_tacc_2                       129.114.32.92 serial   -O--- 19150    8    0
+  xwfs_tacc_3                       129.114.32.93 serial   -O--- 19150    8    0
+```
