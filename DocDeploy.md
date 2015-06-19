@@ -121,7 +121,7 @@ program: `slictl(8)`.
 A similar basic `sliod` daemon health and connection status inquiry may
 be performed:
 
-```sh
+```
 io$ slictl -sc
 resource                                    host type      flags stvrs txcr #ref
 ================================================================================
