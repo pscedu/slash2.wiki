@@ -16,5 +16,5 @@
 ***
 
 Funded in part by:<br />
-[<img width='100' src='http://slash2.psc.edu/img/nara.jpg' alt='NARA' />](http://nara.gov)
-[<img width='100' src='http://slash2.psc.edu/img/nsf.svg' alt='NSF' />](http://nsf.gov)
+[<img width='100' src='http://pscedu.github.io/slash2/public/nara.jpg' alt='NARA' />](http://nara.gov)
+[<img width='100' src='http://pscedu.github.io/slash2/public/nsf.svg' alt='NSF' />](http://nsf.gov)
