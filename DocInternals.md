@@ -1,9 +1,11 @@
 # Internals Documentation
 
+* [SLASH2 API Overview](DocAPIOverview)
 * [Authentication models](DocAuthentication)
 * [Bmap metadata management and user data CRCs](DocBmap)
 * [Data Caching Exploration](DocCCD)
 * [Controlling SLASH2 Daemon Instances](DocControl)
+* [Directory Entity Caching](DocDirCache)
 * [Interdaemon Connection Failure Handling](DocFailure)
 * [File Attribute Handling](DocFileAttributes)
 * [Garbage collection and Reclamation](DocGarbage)
@@ -14,6 +16,7 @@
 * [IO system types](DocIOSystems)
 * [MDS File System Recovery](DocMDFSRecovery)
 * [Networking stack and configuration](DocNet)
+* [Performing Production SLASH2 Releases](DocProdRelease)
 * [Remote Procedure Calls RPC](DocRPC)
 * [Disk usage accounting](DocStatBlocks)
 * [Truncation Handling](DocTruncate)
