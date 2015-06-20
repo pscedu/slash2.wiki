@@ -60,3 +60,27 @@ processing e.g. `psc_ctlmsg_subsys_check` which stores pflog subsystems
 later used by the pflog level display routines.
 
 ## Server Interface
+
+Some global data structure instances get automatically registered for
+statistics exportation and manipulation through daemon control sockets.
+For example, the SLASH2 `fcmhdirty` list cache is accessible like this:
+
+```sh
+$ msctl -L fcmhdirty
+```
+
+And the code just looks like this:
+
+```c
+#include "pfl/listcache.h"
+
+struct fidc_membh {
+	...
+	struct psc_listentry	fcmh_lentry;
+};
+
+struct psc_listcache fcmh_dirty_listcache;
+
+lc_reginit(&fcmh_dirty_listcache, struct fidc_membh, fcmh_lentry,
+    "fcmhdirty");
+```
