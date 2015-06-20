@@ -139,13 +139,28 @@ be retrieved from the ION.
 Bmap metadata is updated and rewritten as a result of numerous
 operations:
 
-* Receipt of a chunk CRC update causes two writes: the store of the
-  chunk CRC into its appropriate slot and the recomputing and rewriting
-  of the bmap CRC.
+* Receipt of a chunk CRC update causes two fields to be updated: the
+  store of the chunk CRC into its appropriate slot and the recomputing
+  and rewriting of the bmap CRC.
 
 * Replica management: upon successful replication of the bmap or when
   replicas become invalid because of an overwrite.
   This also causes two writes (rewriting of the bmap CRC).
+
+* Replay of journal activity.
+
+* Update of residency states during partial truncation resolution.
+
+* User-initiated modification of the bmap replication policy.
+
+* User-initiated change of the residency states e.g. as a result of
+  issuing a replication or residency ejection request.
+
+* As a result of a residency change update from an ION e.g. replication,
+  partial garbage reclamation, etc.
+
+Note that any write of a bmap to disk causes on-demand computation of
+the bmap to-disk CRC.
 
 ## CRC storage
 
@@ -164,16 +179,19 @@ before acknowledging back to the IOS.
 
 The MDS has a fixed size array for CRC storage; the array size is the
 product of the CRC granularity and the bmap size.
-For now we assume that the bmap size is 128MB and the granularity is
-1MB, resulting in an array size of 1K required for CRC storage per bmap.
-Here we can see that 8 bytes per 1MB provides a reasonable growth path
+For now we assume that the bmap size is 128MiB and the CRC granularity
+is 1MiB, resulting in an array size of 1KiB required for CRC storage per
+bmap.
+Here we can see that 8 bytes per 1MiB provides a reasonable growth path
 for CRC storage:
 
-	(1024^2/(1024^2))*8 = 8			# 1MB requires 8B  of CRCs
-	(1024^3/(1024^2))*8 = 8192		# 1GB requires 8KB of CRCs
-	(1024^4/(1024^2))*8 = 8388608		# 1TB requires 8MB of CRCs
-	(1024^5/(1024^2))*8 = 8589934592	# 1PB requires 8GB of CRCs
-	(1024^6/(1024^2))*8 = 8796093022208	# 1EB requires 8TB of CRCs
+```
+(1024^2/(1024^2))*8 = 8			# 1MB requires 8B  of CRCs
+(1024^3/(1024^2))*8 = 8192		# 1GB requires 8KB of CRCs
+(1024^4/(1024^2))*8 = 8388608		# 1TB requires 8MB of CRCs
+(1024^5/(1024^2))*8 = 8589934592	# 1PB requires 8GB of CRCs
+(1024^6/(1024^2))*8 = 8796093022208	# 1EB requires 8TB of CRCs
+```
 
 ### Communication from IOS
 
@@ -194,17 +212,27 @@ Some failure ramifications:
 > Should the write occur but return with a failure, the IOS must have a
 > way of notifying the MDS that the CRC state on-disk is unknown.
 
-The IOS performs a write and then fails before sending the CRC update.
-The CRC should be calculated and stored before writing or sending to the
-MDS.
+* The IOS performs a write and then fails before sending the CRC update.
+  The CRC should be calculated and stored before sending to the MDS.
 
 Synchronously delivered update RPCs will surely slow down the write
 process.
 Perhaps we should be able to batch an entire bmap's worth of updates.
-Also we should have a journal of client-side CRCs where possible to deal
-with failures, so that for any unsent CRCs (post-failure) may be
-verified the buffer-side CRCs against the on-disk state and then update
-the MDS.
+
+> CRC updates are batched into bulk RPCs:
+> ```
+> sizeof(struct srm_bmap_crcwrt_req) = 72 +
+> 64 * (sizeof(struct srm_bmap_crcup) = 48 +
+>       24 * sizeof(struct srt_bmap_crcwire) = 16)
+> = 27.07KiB
+> ```
+<!-- ` -->
+> So `MAX_BMAP_INODE_PAIRS` should be bumped to 128.
+
+Also we should have a journal of CRCs on the IOS where possible to deal
+with failures, so that any unsent CRCs (post-failure) may be
+verified: compare the buffer-side CRCs against the on-disk state and
+then update the MDS.
 
 Need to consider what happens when an IOS fails from the perspective of
 the client and the MDS.
@@ -213,7 +241,8 @@ against updates from a previous IOS ownership.
 
 ## Design fallouts:
 
-* MDS chooses IOS for a given bmap, CRC updates only come from that IOS.
+* MDS chooses IOS for a given bmap; CRC updates may only come from that
+  IOS.
 
 * This means that we can bulk CRC updates up to the size of the bmap
   (big performance win).
@@ -221,9 +250,9 @@ against updates from a previous IOS ownership.
 * Journal buffer-side CRCs (pre-write) to guard against IOS failure.
   (Perhaps not.)
 
-* MDS RPC to IOS for calculating an entire bmap's worth of CRCs - this
-  would be issued when an MDS detects the failure of an IOS and needs to
-  reassign.
+* Need the MDS to send an RPC to an IOS requesting calculation of an
+  CRCs for a bmap - this would be issued when an MDS detects the failure
+  of an IOS and needs to reassign.
 
-* When an MDS chooses an ION for write, he should notify other read
-  clients of this.
+* When an MDS chooses an ION for write, he must first notify other
+  read-leased clients of this.
