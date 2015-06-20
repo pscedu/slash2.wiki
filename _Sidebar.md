@@ -1,4 +1,4 @@
-[<img width='180' src='http://slash2.psc.edu/img/psc_logo.svg' alt='PSC' />](http://psc.edu)
+[<img width='180' src='http://pscedu.github.io/slash2/public/psc.svg' alt='PSC' />](http://psc.edu)
 
 # SLASH2
 * [News](News)
@@ -16,5 +16,5 @@
 ***
 
 Funded in part by:<br />
-[<img width='100' src='http://slash2.psc.edu/img/nara.jpg' alt='NARA' />](http://nara.gov)
-[<img width='100' src='http://slash2.psc.edu/img/nsf.svg' alt='NSF' />](http://nsf.gov)
+[<img width='100' src='http://pscedu.github.io/slash2/public/nara.jpg' alt='NARA' />](http://nara.gov)
+[<img width='100' src='http://pscedu.github.io/slash2/public/nsf.svg' alt='NSF' />](http://nsf.gov)
