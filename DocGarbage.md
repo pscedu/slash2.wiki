@@ -1,6 +1,6 @@
 # Garbage collection and Reclamation
 
-## Steps
+## Overview
 
 * Write each unlink operation into the system log before replying the
   unlink RPC.

@@ -23,7 +23,7 @@ The standalone IOS is the most basic form of a SLASH2 I/O system:
 	}
 
 The main parameter fsroot specifies the path to the underlying storage
-which is to be exported into the SLASH2 filesystem.
+which is to be exported into the SLASH2 file system.
 The SLASH2 I/O daemon will expect to find its private internal directory
 hierarchy at this location.
 Currently, the SLASH2 I/O service `sliod(8)` operates on a single file

@@ -2,8 +2,8 @@
 
 ## Overview
 
-This document describes directory entry caching in `mount_slash`.  The
-code is implemented in `slash2/mount_slash/dircache.c` and
+This document describes directory entry caching in `mount_slash`.
+The code is implemented in `slash2/mount_slash/dircache.c` and
 `slash2/mount_slash/main.c`.
 
 There are two ways dirents enter the dircache:

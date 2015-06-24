@@ -48,7 +48,7 @@ mds# slashd.sh
 providing administrators with numerous options to query parameters and
 control behavior.
 A simple peer connections query is a good way to test general service
-availibility:
+availability:
 
 ```sh
 mds$ slmctl -sc
@@ -65,12 +65,12 @@ clients
 ```
 
 The above command lists the clients and I/O servers connected to the MDS
-and also demonostrates the basic health of the MDS.
+and also demonstrates the basic health of the MDS.
 
 ## zfs and zpool
 
 Once the MDS is operational, the `zfs(8)` and `zpool(8)` commands may be
-used for any necessary pool adminstration:
+used for any necessary pool administration:
 
 ```
 mds# zfs get compressratio
@@ -110,9 +110,7 @@ items are available:
 
 Launch the I/O service:
 
-```sh
-io# sliod.sh
-```
+	io# sliod.sh
 
 ### Controlling live operation of `sliod`
 
@@ -152,11 +150,7 @@ available:
 
 Launch the client service:
 
-```sh
-client# mount_slash.sh
-```
-
-<!-- ` -->
+	client# mount_slash.sh
 
 ### Controlling `mount_slash`
 

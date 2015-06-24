@@ -106,9 +106,7 @@ revoke auth after the job has finished.
 
 This might be for data encryption such as:
 
-```sh
-$ slauth request-key
-```
+	$ slauth request-key
 
 * (slauthd approves grant, issues a new encryption key)
 * ...
@@ -121,9 +119,7 @@ $ slauth revoke-key
 
 (`slauthd` revokes encryption key)
 
-```sh
-$ slauth revoke-grant
-```
+	$ slauth revoke-grant
 
 (`slauthd` revokes access grant from computational nodes since job is
 finished)

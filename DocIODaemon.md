@@ -18,8 +18,8 @@ While the init bit is set, only 'this' thread may work on the new sliver
 reference.
 During the initialization process, newly created slivers are backed by
 slab buffers which are allocated from the slab cache.
-Once the slab has been allocated I/O into the region may begin.  The
-filewise offset can be calculated by:
+Once the slab has been allocated I/O into the region may begin.
+The filewise offset can be calculated by:
 
 	((bmapno * bmapsz) + (slvrno * slvrsz))
 

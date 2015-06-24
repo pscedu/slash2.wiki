@@ -11,10 +11,7 @@
 Manual documentation is written in nroff _mdoc_ markup language which
 can be formatted via (and piped into a pager such as `less(1)` from):
 
-
-```sh
-$ nroff -mandoc foo.1
-```
+	$ nroff -mandoc foo.1
 
 ## Make Infrastructure
 
@@ -30,22 +27,15 @@ To create a recursive code database for use with tagname lookups in
 `vim` (e.g. to go to functions/symbols by name), use the
 `cscope` target:
 
-
-```sh
-$ make cs
-```
+	$ make cs
 
 For emacs:
 
-```sh
-$ make etags
-```
+	$ make etags
 
 It is also advised to check code against `lint(1)` often:
 
-```sh
-$ make lint
-```
+	$ make lint
 
 <!-- ` -->
 
@@ -143,8 +133,8 @@ shared by file systems.
 
     each subsystem has a loglevel associated with it which describes
     which kinds of messages (by severity) may be reported, and each
-    thread has its own set of values for these.  these levels are all
-    controllable via the control interface.
+    thread has its own set of values for these.
+    these levels are all controllable via the control interface.
 
     * `psclog_trace()`	flow report
     * `psclog_info()`	informational/diagnostic message
@@ -176,58 +166,40 @@ shared by file systems.
     periodically
   * `pfl/usklndthr.h` - LNET userland socket LND module thread spawner
   * `pfl/waitq.h` - wait on an event, from the context of a thread
-
-<!--
-
-slash_nara - root of SLASH-specific code
- +- include - shared include files
- |
- |	buffer - slab buffers for memory-resident file portions
- |	fid - global file ID definitions
- |	fidcache - managing a collection of in-core files
- |	inode - one in-core file
- |	offtree - "offset tree" for connecting file-logical positions
- |		to slab buffers efficiently
- |	slashrpc - SLASH RPC definitions
- |	slconfig - lex-based configuration parser definitions
- |
- +- mk - SLASH-specific build rules/definitions/customizations/etc.
- +- mount_slash - fuse mounter for SLASH, connects to slashd and sliod
- |
- +- msctl - command-line mount_slash controller
- +- share - code amongst several SLASH-related programs
- |	lconf - lex definitions for slcfg configuration parser
- |	yconf - yacc rules/codes for slcfg configuration parser
- |	fidcache - active file collection
- |	rpc - RPC routines
- |	control - control interface definitions
- |	timer - timer subsystem routines, for periodic maintenance
- +- slashd - MDS server
- |
- |	backend - inter- MDS and I/O daemon communication
- |	cfd - "client file descriptor" routines, which tracks client-scoped
- |		identifiers with active files
- |	dircache - cache for open(2) directory handles for efficiency
- |	journal - SLASH-specific journalling routines
- |	mds - RPC messages for metadata exchange
- |
- +- slctl - command-line slashd controller
- |
- +- sliod - I/O server
- |
- +- slictl - command-line sliod controller
-
-tools - miscellaneous development tools
- |
- +- Id.sh - a tool for checking CVS $Id:$ copy/paste errors
- +- libdep.pl - invoked by "make depend" for tracking libfoo.a and
- |		-lfoo on executables
- +- mkdep - a portable file dependency generator used by "make depend"
- +- notempty - simple utility for a workaround in the make
- |		infrastructure
- +- unwrapcc - a tool for finding the actual intended final $CC target
-		when deep cc(1) wrappers are in use
--->
+* `slash2` - root of SLASH-specific code
+  * include - shared include files
+    * fid - global file ID definitions
+    * fidcache - managing a collection of in-core files
+    * inode - one in-core file
+    * slashrpc - SLASH RPC definitions
+    * slconfig - lex-based configuration parser definitions
+  * `mk` - SLASH-specific build rules/definitions/customizations/etc.
+  * `mount_slash` - fuse mounter for SLASH, connects to slashd and sliod
+  * msctl - command-line `mount_slash` controller
+  * share - code amongst several SLASH-related programs
+    * lconf - lex definitions for slcfg configuration parser
+    * yconf - yacc rules/codes for slcfg configuration parser
+    * fidcache - active file collection
+    * rpc - RPC routines
+    * control - control interface definitions
+    * timer - timer subsystem routines, for periodic maintenance
+  * `slashd` - MDS server
+    * backend - inter- MDS and I/O daemon communication
+    * dircache - cache for open(2) directory handles for efficiency
+    * journal - SLASH-specific journalling routines
+    * mds - RPC messages for metadata exchange
+  * slmctl - command-line slashd controller
+  * `sliod` - I/O server
+    * `slab` - slab buffers for memory-resident file portions
+  * `slictl` - command-line sliod controller
+* `tools` - miscellaneous development tools
+  * `libdep.pl` - invoked by "make depend" for tracking `libfoo.a` and
+    `-lfoo` on executables
+  * `mkdep` - a portable file dependency generator used by "make depend"
+  * `notempty` - simple utility for a workaround in the make
+    infrastructure
+  * `unwrapcc` - a tool for finding the actual intended final `$CC` target
+     when deep `cc(1)` wrappers are in use
 
 ## Writing Makefiles
 
@@ -248,7 +220,7 @@ manually through the `SRCS` variable:
 
 
 ```make
-SRCS+=		${PFL_BASE}/psc_util/crc.c
+SRCS+=		${PFL_BASE}/pfl/crc.c
 ```
 
 There are a number of convenience variables for large libraries:

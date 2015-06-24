@@ -7,8 +7,8 @@ SLASH2.
 
 There are two kinds of truncates:
 
-* full truncate, i.e. truncate to file offset position zero
-* partial truncate, i.e. truncate to a non-zero file offset position
+* full truncate i.e. truncate to file offset position zero
+* partial truncate i.e. truncate to a non-zero file offset position
 
 ### Full truncation
 
@@ -23,7 +23,7 @@ logfiles are deleted.
 Other actions that evoke this same garbage collection mechanism are:
 
 * `unlink(2)` syscall
-* a clobbering `rename(2)`; i.e. overwriting an existing file
+* a clobbering `rename(2)` i.e. overwriting an existing file
 
 ### Partial truncation
 
@@ -31,18 +31,18 @@ Partial truncation is caused solely by the `truncate(2)` system call.
 
 First, if the file is already marked `IN_PTRUNC`, signifying that it is
 already handling partial truncation resolution (i.e. the steps outlined
-here), failure is returned immediately to the client issuing the SETATTR
-and the client is registered on a list to be notified of completion
-after resolution has occurred.
+here), failure is returned immediately to the client issuing the
+`SETATTR` and the client is registered on a list to be notified of
+completion after resolution has occurred.
 Only one partial truncation on a file can be happening at any given
 time.
 
 Next, the file is marked (in memory only, for now) `IN_PTRUNC` and the
 client is notified that this behavior is taking place.
-At this point, it is the client's responsibility to reissue this SETATTR
-operation in case of communication failure as the MDS provides no
-guarentees yet that the operation will be recorded by a journal or other
-persistent behavior tracker.
+At this point, it is the client's responsibility to reissue this
+`SETATTR` operation in case of communication failure as the MDS provides
+no guarantees yet that the operation will be recorded by a journal or
+other persistent behavior tracker.
 
 Next, any leases currently granted to clients for bmaps included within
 or falling after the partial truncate file offset position (hereby
@@ -86,6 +86,6 @@ responsible for reestablishing and reissuing requests.
 ## Development tasks
 
 In either case, after any bmaps have been marked as `GARBAGE`, [Update
-Scheduer](DocUpsch) should schedule work to reclaim space for file holes
+Scheduler](DocUpsch) should schedule work to reclaim space for file holes
 created for any sliods that support operations such as `fallocate(2)`.
 After notifications, the MDS can free any such bmaps.

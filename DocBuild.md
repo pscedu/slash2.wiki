@@ -1,13 +1,32 @@
 # Building SLASH2
 
-## Overview
+This document describes how to obtain and install SLASH2.
 
-This document will refer to subdirectories relative to the root of the
-SLASH2 top-level source code directory.
+## Conventions
+
+This document refers to all file and subdirectories relative to the root
+of the projects top-level source code directory.
+SLASH2 (`slashd2/`) is a subdirectory that lives inside this root.
+
+The convention for the locate of SLASH2 runtime information is
+`/local/$DEPLOYMENT.s2/`.
+This directory will contain logfiles, corefiles, and SLASH2
+configuration.
+
+## Obtaining the Source Code
+
+First obtain the PFL source code then SLASH2:
+
+	$ cd /usr/local/src		# or whereever desired
+	$ git clone https://github.com/pscedu/pfl psc-projects
+	$ cd psc-projects
+	$ git clone https://github.com/pscedu/slash2
+
+## Local Customizations
 
 Local customization may be necessary to adapt the code base for a
 specific machine/deployment environment.
-Such global customizations can be added to `mk/local.mk`:
+Such customizations can be added to `mk/local.mk`:
 
 ```sh
 $ cat mk/local.mk
@@ -21,32 +40,52 @@ By default, `INST_BASE` defaults to `/usr/psc`, so it may be desirable
 to add `/usr/psc/bin` and `/usr/psc/sbin` to `$PATH` and `/usr/psc/man`
 to `$MANPATH`, etc.
 
-Next, select which components of the SLASH2 software will be necessary
-for the deployment.
-By default, all of the MDS, I/O, and client components are built.
-If any of these components is not necessary, you can create local
-settings to override the build process by specifying only which
-components should be built in `slash2/mk/local.mk`.
+Next, select which component(s) of SLASH2 are needed for the target
+machine.
+By default, all components (MDS, I/O, and client) are built.
+If any of these components is not necessary, local setting overrides
+can disable building of certain components.
+These settings can be specified in `slash2/mk/local.mk`.
+
+### Examples
 
 For example, to disable building of the MDS, specify only `ion` and
 `cli` in `local.mk`:
 
 ```sh
-$ echo "SLASH_MODULES= ion cli" > slash2/mk/local.mk
+$ cat slash2/mk/local.mk
+SLASH_MODULES= ion cli
 ```
 
 Also, to enable the installer to pick up the SLASH2 configuration file:
 
 ```sh
-$ echo "SLCFGV=config/$MYSITE.slcfg:/usr/local/my/inst/dir" > slash2/mk/local.mk
+$ cat slash2/mk/local.mk
+SLCFGV=inf/$DEPLOYMENT/slcfg:/usr/local/$DEPLOYMENT.s2/var
 ```
 
-## Dependencies
+### Version-tracked Site Settings
 
-Most dependencies require the "development" version of the following
-packages.
+As it is desirable to version track settings for your site as well as
+tie such configuration management into the SLASH2 build process for
+having one mechanism for pushing updates to machines in a SLASH2
+deployment, the SLASH2 build framework supports specification of local
+infrastructure.
 
-### All components (MDS, CLI, IOD)
+In the last example above, the path `inf/$DEPLOYMENT/slcfg` refers to a
+a SLASH2 deployment configuration file (`slcfg`) that is version tracked
+in a separate repository from SLASH2 or PFL, or any other PSC
+repository.
+This makes local deployment configuration management possible and easy.
+The PFL build framework simply run `git pull` in each subdirectory of
+the top-level `inf/` subdirectory.
+
+## SLASH2 Dependencies
+
+Most dependencies listed below require the "development" edition of the
+following packages:
+
+### Needed by all SLASH2 components (MDS, CLI, IOD)
 
 * [GNU make](http://www.gnu.org/software/make)
 * [libgcrypt](http://directory.fsf.org/project/libgcrypt/)
@@ -57,8 +96,8 @@ packages.
 
 ### MDS-specific
 
-* slashd (the SLASH2 MDS daemon) requires zfs-fuse, which is included in
-  the SLASH2 distribution.
+* `slashd` (the SLASH2 MDS daemon) requires zfs-fuse, which is included
+ in the SLASH2 distribution.
  * libaio is needed by zfs-fuse.
  * OpenSSL is needed by zfs-fuse.
  * [scons](http://www.scons.org/) is needed to build zfs-fuse.
@@ -87,7 +126,8 @@ $ sudo make install
   `$PROJ_ROOT/mk/local.mk`:
 
   ```sh
-$ echo 'PKG_CONFIG_PATH=/usr/local/fuse' >> mk/local.mk
+$ cat mk/local.mk
+PKG_CONFIG_PATH=/usr/local/fuse
 ```
 
 ## Building instructions
@@ -104,35 +144,37 @@ command is specifically used on systems such as BSD that don't default
 to GNU make.
 
 If the build finished without errors, congratulations on compiling the
-SLASH2 system source code!
-All files will install into `/usr/psc`.
-Administrators may now proceed with a SLASH2 deployment by consulting
+SLASH2 source code!
+All files will install into `/usr/psc` by default.
+Administrators may now proceed deploying SLASH2 by consulting
 `sladm(7)`.
 
-If errors were encountered, feel free to gripe, providing error details
+If errors were encountered, please report, providing error details
 and operating system information and version, to the [development
 mailing list](Contact).
 
 ### System reconfiguration
 
-SLASH2 uses a compatibility discovery system similar to `autoconf` and
-the `./configure` scripts offered by many common open source software
-projects.
-This configuration is automatically generated before the first
-compilation and regenerated subsequently based on heuristics when
+SLASH2 uses a system compatibility discovery mechanism similar to
+GNU autoconf (i.e. `./configure`) offered by many common open source
+software projects.
+This compatibility information is automatically generated before the
+first compilation and regenerated subsequently based on heuristics when
 something on the build host has changed.
 
 In the case of missing system packages, or updated system packages, etc.
-when it is necessary to re-perform this configuration probe (such as when
-`./configure` would need to be rerun), this configuration can be cleared
-so that it will be redone by removing the file
-`mk/gen-localdefs-${hostname}-pickle.mk`.
+when it is necessary to re-perform this configuration probe (such as
+when `./configure` would need to be rerun), this configuration should
+simply be removed and the build system will automatically regenerate it
+next time it is needed:
+
+	$ rm mk/gen-localdefs-${hostname}-pickle.mk
 
 ## Recompiling/Upgrading
 
-Updating a SLASH2 checkout via Subversion must be executed from the
-top-level projects directory to ensure any changes made in common
-libraries outside the SLASH2 source root are also fetched:
+Updating a SLASH2 source tree should be executed from the top-level
+projects directory to ensure any changes made in common libraries
+outside the SLASH2 source root are also grabbed:
 
 ```sh
 $ make up

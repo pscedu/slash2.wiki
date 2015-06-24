@@ -9,7 +9,7 @@ No special action.
 The update scheduler is notified to revert any inflight operations back
 to their queued state as no state updates can happen when I/O servers
 are offline (from the MDS's perspective).
-Flags and bandwidth reservations indicating any such arrangments e.g.
+Flags and bandwidth reservations indicating any such arrangements e.g.
 via replication are relinquished.
 
 As bmap &harr; ION lease assignments (bia) are tracked persistently, the
@@ -60,6 +60,8 @@ and possibly freed.
 The final step is to cleanup the export.
 
 ***
+
+<!-- *** -->
 
 ## CLI: MDS gets dropped
 

@@ -4,15 +4,16 @@
 
 ### Selecting storage for SLASH2 metadata
 
-A metadata server should employ at least one dedicated disk (or
-partition) for a ZFS pool and a dedicated disk for journal.
-It is important for the journal to be on its own spindle if one expects
-decent performance.
-If fault tolerance is required then at least two devices will be
-required for the ZFS pool.
-
-Solid state devices (SSD) are suitable and recommended for SLASH2
-metadata storage.
+A metadata server should employ at least one persistent storage device
+(e.g. SSD) for metadata storage and another persistent storage device
+for the system journal.
+The journal is latency bound so a device that offers nonvolatile low
+latency is desirable, with considerations that the expected operation is
+continually sequential rewriting of the contents in the device.
+The system may recover from a lost journal but imposes challenges and
+potential data loss and should be avoided.
+Additional devices may be added for either the metadata zpool or system
+journal to increase the level of fault tolerance.
 
 Here is an example zpool configuration taken from the PSC Data
 SuperCell.
@@ -57,6 +58,15 @@ Without compression one should expect about 150k files to consume about
 With compression, that ratio would improve to about 500k files per 1GB
 of ZFS metadata storage.
 
+The heuristic for calculating is:
+
+	avg_number_of_bmaps_per_file =
+	    (average file size) / (128MiB per bmap)
+
+	total_storage_needed =
+	    (number of files) * (1.5KiB of metdata per file) +
+	    (1.1KiB ) * avg_number_of_bmaps_per_file
+
 ### MDS journal storage
 
 Ideal storage for the MDS journal is 256MB - 2GB.
@@ -74,18 +84,18 @@ mirror do not require a rebuild of the entire device.
 The following steps create and tailor a ZFS pool for use as SLASH2
 metadata storage.
 These steps are also documented in `sladm(7)`.
-`slmkfs(8)` will output a UUID which will become the identifier for the
-file system.
-This hex value is needed for the SLASH2 configuration file and for I/O
-server setup.
+`slmkfs(8)`, when used for formatting the metadata file system, will
+output an FSUUID which is the identifier for the file system.
+This hexadecimal value needs to be copied into the SLASH2 configuration
+file for clients and I/O servers.
 
-Warning!
-Use devices which pertain to your system and are not currently in
-use!
-It is recommended to use the global device identifiers listed in
-`/dev/disk/by-id`, especially for the journal.
-This may prevent you from accidentally trashing another mounted
-file system.
+> Warning!
+> Use devices which pertain to your system and are not currently in
+> use!
+> It is recommended to use the global device identifiers listed in
+> `/dev/disk/by-id`, especially for the journal.
+> This may prevent you from accidentally trashing another mounted
+> file system.
 
 ```sh
 mds# zfs-fuse &amp;&amp; sleep 3
@@ -97,8 +107,9 @@ The UUID of the pool is 0x2a8ae931a776366e
 mds# pkill zfs-fuse
 ```
 
-Create the journal on a separate device with the UUID output by slmkfs.
-The journal created by this command will be 512MiB.
+Create the journal on a separate device with the FSUUID generated from
+`slmkfs`.
+The journal created by this command will be 512MiB:
 
 ```sh
 mds# slmkjrnl -f -b /dev/sdJ1 -n 1048576 -u 0x2a8ae931a776366e
@@ -109,42 +120,45 @@ mds# slmkjrnl -f -b /dev/sdJ1 -n 1048576 -u 0x2a8ae931a776366e
 ## Network configuration
 
 SLASH2 uses the Lustre networking stack (aka LNET) so configuration will
-be somewhat familiar to those who use Lustre.
+be somewhat familiar to those who have used Lustre.
 At this time SLASH2 supports TCP and the deprecated Sockets Direct
 Protocol (SDP).
 Mixed network topologies are supported to some degree.
 For instance, if clients and I/O servers have InfiniBand and Ethernet
-they may use IB for communication even if the MDS has only an Ethernet
-link.
+they may use IB for communication between each other even if the MDS has
+only Ethernet connectivity.
 
 ## Setting up the master configuration file
 
 Example configurations are provided in `projects/slash2/config`.
 The `slcfg(5)` man page also contains more information on this topic.
 
-### Setting the `zpool`, `fsuuid` and `network` globals
+### Setting the `zpool`, `fsuuid` and `network` settings
 
-The previous two steps will provide the parameters for the `fsuuid`,
-`port`, and `nets` attributes.
-As configured here, the port used by the file system's TCP connections
-will be 989 (non-privileged ports are allowed).
-The LNET network identifier for the TCP network is `tcp1`.
-Any clients or servers with interfaces on the 192.168 network will match
-the rule `192.168.*.*` and be configured on the `tcp1` network.
-Hosts with InfininBand interfaces on the `10.0.0.*` network will be
+Setting the metadata zpool name and FSUUID is straightforward:
+
+	set zpool_name="s2mds_pool";
+	set fsuuid="2a8ae931a776366e";
+
+TCP `port`, and `nets` configuration settings.
+In the example below, SLASH2 is configured to use the TCP port 989 for
+connections among hosts in the deployment.
+(Non-privileged ports are allowed).
+
+	set port=989;
+
+Next, the LNET network identifier for the TCP network is set to `tcp1`.
+Any clients or servers with interfaces on the `192.168/16` network will
+match the rule `192.168.*.*` and be configured to use the `tcp1` network.
+Hosts with InfiniBand interfaces on the `10.0.0.*` network will be
 configured on the `sdp0` network.
 
-```
-set zpool_name="s2mds_pool";
-set fsuuid="2a8ae931a776366e";
-set port=989;
-set nets="tcp1 192.168.*.*; sdp0 10.0.0.*";
-```
+	set nets="tcp1 192.168.*.*; sdp0 10.0.0.*";
 
-### Configuring a SLASH2 site
+### Configuring a SLASH2 deployment
 
-A site is considered to be a management domain in the cloud or
-wide-area.
+A _site_ is considered to be a management domain in the cloud or
+across the wide-area network.
 `slcfg(5)` details the resource types and the example configurations in
 the distribution may be used as guides.
 Here we'll do a walk through of a simple site configuration.
@@ -203,18 +217,24 @@ target when writing new files.
 
 ## I/O Server Setup
 
-The configuration above lists two SLASH2 I/O servers, ion1 and ion2.
-Both of which list their `fsroot` as `/disk`.
-The SLASH2 I/O server is a stateless process which exports locally
-mounted storage into the respective SLASH2 file system.
+The configuration above lists two SLASH2 I/O servers: ion1 and ion2.
+Both list their `fsroot` as `/disk` with is the location in their local
+namespace that they expose to the SLASH2 deployment as part of their
+participation.
+
+The SLASH2 I/O server (`sliod`) is a stateless process which exports
+locally mounted storage into the respective SLASH2 file system.
 In this case, we assume that `/disk` is a mounted file system with some
-available storage behind it.
+available storage behind it, although it could be shared parallel file
+system as well.
 
 In order to use the storage mounted at `/disk`, a specific directory
 structure must be created with the `slmkfs` command prior to starting
 the I/O server.
-The UUID of the file system must be supplied as a parameter.
-Per this example, the following command is run on both ion1 and ion2:
+The FSUUID must be supplied as a parameter to this command.
+Per this example, the following command is run on both `ion1` and
+`ion2` with different `-I` (ID) values, respective to the ID values
+listed in the slcfg configuration file:
 
 ```sh
 io# slmkfs -i -u 0x2a8ae931a776366e -I 0x401:0x6210 /disk
@@ -224,10 +244,10 @@ drwx------ 3 root root 4096 Jun 18 15:10 2a8ae931a776366e
 ```
 
 Once completed, the directory `/disk/.slmd` should appear which contains
-a subdirectory named for the UUID.
-Under `/disk/.slmd` is a hierarchy of 16^4 directories used for storing
-SLASH2 file objects.
+a subdirectory named by the FSUUID.
+Under this is a hierarchy of 16^4 directories used for storing SLASH2
+file objects named by object ID.
 
 An explanation of more sophisticated I/O system types is given here:
 SLASH2IOServices
-RunningSLASH2Services
+DocAdmin
