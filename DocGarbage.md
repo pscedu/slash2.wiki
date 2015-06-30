@@ -1,16 +1,55 @@
 # Garbage collection and Reclamation
 
+This document describes the operation of the garbage collection and
+reclamation mechanism present in the SLASH2 MDS.
+
 ## Overview
 
-* Write each unlink operation into the system log before replying the
-  unlink RPC.
-* Distill the log entry from the tile and write into the one of the
-  unlink log files.
+There are multiple types of garbage:
 
-  Each unlink entry consists of the following information:
+* Full garbage
 
-  * The identity of the file: SLASH FID and generation number
-  * The identities of the I/O servers that have a copy of the file at the moment.
+  When a `version` of a file is completely destroyed.
+  This may happen as a result of the following metadata operations
+  issued by a client:
+
+  * a clobbering `rename(2)` over an existing destination file
+  * an `unlink(2)` when the `st_nlink` field reaches zero
+  * a zero (i.e. full) `truncate(2)`, or `O_TRUNC` being specified in
+    `open(2)`
+
+  Only the details of full garbage reclamation are covered in this
+  document.
+
+* Partial garbage
+
+  This is when a region of a file is known to be garbage and only part
+  of it need be garbage collected.
+  This scenario only arises when a bmap with multiple residency loses
+  the valid replica status of the data, from either:
+
+  * overwriting some portion of the bmap, invalidating all other
+    replicas of the bmap; or
+  * specifically ejecting of a replica (see `msctl repl-remove`).
+    Note that the last replica of a bmap may never be ejected.
+
+  The details of partial garbage reclamation are not covered in this
+  document.
+  The operation of partial garbage reclamation is handled by the update
+  scheduling engine.
+
+## Details
+
+* Stash each UNLINK operation (and others listed above) into the system
+  log before replying to the UNLINK RPC.
+* `Distill` the log entry from the tile and write into the one of the
+  reclaim log files.
+
+  Each RECLAIM entry consists of the following information:
+
+  * The identity of the file: SLASH2 FID and generation number
+  * The identities of the I/O servers that have a replica of the file at
+    the moment.
 
 * Read the unlink log files and send RPCs to I/O servers.
   An unlink log file will be removed when all relevant I/O servers have
@@ -36,34 +75,24 @@ list, we can also prevent a log entry from being reused before it is
 distilled.
 Not all entries need to be distilled.
 
-We also need to log some counters (bmap sequence number and SLASH FID),
+We also need to log some counters (bmap sequence number and SLASH2 FID);
 we can insert them periodically in the log, so we are never worried that
 they will be overwritten or do not exist at all.
 
-Bmap sequence numbers are used to time out old bmaps on the I/O servers.
-We don't do time syncronization amoung clients and servers.
-So it is entirely up to the MDS to decide when to time out bmaps it has
-issued.
+Bmap sequence numbers are used to expire old bmaps on the I/O servers.
+We don't require strict time synchronization among clients and servers.
+So it is entirely up to the MDS to decide when to expire bmaps it has
+leased.
 
 There is a problem where the MDS receives 30MB/s I/O every minute.
 This slows down the READDIR performance a lot.
 
-It turns out that one of the IOS (likely tahini) is down, and the MDS
-still tries to send reclaim log to it.
-It does so by reading the log file first, only to find out that the IOS
-can not be contacted.
+> The current implementation reads a batch of reclaim entries and
+> determines each IOS to contact.
+> After the log file is read, if no IOS can be contacted, the
+> processing that was done to read the file was wasted.
+> Ensuring that a connection to an IOS appears healthy before starting
+> heavier processing would be a nice addition.
 
-In the short time, there are two ways to attack this:
-
-1. Make sure that an IOS is alive before reading a reclaim log file for
-   it.
-
-1. Print out the down IOS in the log, so that sys admin can take action
-   to correct it.
-
-In the long term, we may need to sort out the residency of a deleted
-file first before sending down the garbage reclamation RPCs to the IOS.
-
-Right now, partial truncate is handled differently by creating special
-files to represent the work to do.
-Maybe that is the way to go.
+> Perhaps taking the approach of the partial garbage reclamation is a
+> better approach for full garbage reclamation as well.

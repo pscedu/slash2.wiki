@@ -166,27 +166,34 @@ shared by file systems.
     periodically
   * `pfl/usklndthr.h` - LNET userland socket LND module thread spawner
   * `pfl/waitq.h` - wait on an event, from the context of a thread
-* `slash2` - root of SLASH-specific code
+* `slash2` - root of SLASH2-specific code
   * include - shared include files
     * fid - global file ID definitions
     * fidcache - managing a collection of in-core files
     * inode - one in-core file
-    * slashrpc - SLASH RPC definitions
+    * slashrpc - SLASH2 RPC definitions
     * slconfig - lex-based configuration parser definitions
-  * `mk` - SLASH-specific build rules/definitions/customizations/etc.
-  * `mount_slash` - fuse mounter for SLASH, connects to slashd and sliod
+  * `mk` - SLASH2-specific build rules/definitions/customizations/etc.
+  * `mount_slash` - fuse mounter for SLASH2, connects to slashd and sliod
+    * bflush.c - dirty bmap write handling logic
+    * dircache.c - cache for open(2) directory handles for efficiency
+    * io.c - core file system I/O operation logic
+    * main.c - core file system operation handlers
   * msctl - command-line `mount_slash` controller
-  * share - code amongst several SLASH-related programs
-    * lconf - lex definitions for slcfg configuration parser
-    * yconf - yacc rules/codes for slcfg configuration parser
-    * fidcache - active file collection
-    * rpc - RPC routines
-    * control - control interface definitions
-    * timer - timer subsystem routines, for periodic maintenance
+  * share - code amongst several SLASH2-related programs
+    * `fidc_common.c` - handles for file structures and the in-memory
+      cache for them
+    * `ctlcli_common` - control interface definitions for clients (e.g.
+      `msctl`)
+    * `ctlsvr_common` - control interface definitions for daemons (e.g.
+      `mount_slash`)
+    * `lconf` - lex definitions for slcfg configuration parser
+    * `rpc_common.c` - RPC routines
+    * `yconf - yacc rules/codes for slcfg configuration parser
   * `slashd` - MDS server
-    * backend - inter- MDS and I/O daemon communication
-    * dircache - cache for open(2) directory handles for efficiency
-    * journal - SLASH-specific journalling routines
+    * rmm.c - inter- MDS and I/O daemon communication
+    * rmc.c - handling of RPC requests from clients
+    * journal - SLASH2-specific journalling routines
     * mds - RPC messages for metadata exchange
   * slmctl - command-line slashd controller
   * `sliod` - I/O server

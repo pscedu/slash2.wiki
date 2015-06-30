@@ -15,13 +15,17 @@ sliver or slivers which are affected by the incoming write.
 If they are not present then they are created and tagged with an
 initialization bit.
 While the init bit is set, only 'this' thread may work on the new sliver
-reference.
+reference until the backing data is loaded.
+Other threads contending for access will block until the sliver is
+ready.
+
 During the initialization process, newly created slivers are backed by
 slab buffers which are allocated from the slab cache.
-Once the slab has been allocated I/O into the region may begin.
+Once the slab has been allocated, I/O into the specified region may
+begin.
 The filewise offset can be calculated by:
 
-	((bmapno * bmapsz) + (slvrno * slvrsz))
+	(bmapno * bmap_size) + (slvrno * slvr_size)
 
 Writes targeted for an uncached sliver invoke a read of the entire
 sliver (whether we CRC this sliver prior to modification should be
@@ -36,5 +40,6 @@ disk (though the entire must be CRC'd).
 The `slb_inuse` bitmap is used to track the dirty sections of the slab.
 Remember that sliver writes are 'write-through'.
 
-On read, once a sliver has been CRC'd any sub-unit of that sliver may be
-used for reading without requiring any further CRCs.
+On read, once a sliver has been CRC'd and checked for integrity, any
+sub-unit of that sliver may be used for reading without requiring any
+further CRCs.

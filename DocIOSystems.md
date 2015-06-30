@@ -7,8 +7,7 @@ SLASH2 deployment.
 An I/O system in SLASH2 comprises a logical set of one or more storage
 nodes.
 
-For more information about each IOS type, consult the
-`slcfg(5)` manual.
+For more information about each IOS type, consult the `slcfg(5)` manual.
 
 ## Standalone I/O system
 
@@ -22,20 +21,19 @@ The standalone IOS is the most basic form of a SLASH2 I/O system:
 		fsroot	= /local/s2io;
 	}
 
-The main parameter fsroot specifies the path to the underlying storage
-which is to be exported into the SLASH2 file system.
+The main parameter `fsroot` specifies the path to the underlying storage which
+is to be exported into the SLASH2 deployment.
 The SLASH2 I/O daemon will expect to find its private internal directory
 hierarchy at this location.
-Currently, the SLASH2 I/O service `sliod(8)` operates on a single file
-system root.
+Currently, the SLASH2 I/O service `sliod(8)` operates on a single file system
+root.
 
 ## Archival I/O system
 
-The archival I/O type is used for systems which frequently encounter
-long delays on read such as a tape archiver or other type of jukebox
-system.
-The primary difference between archival and standalone is internal
-timeout mechanism for network requests.
+The archival I/O type is used for systems which frequently encounter long
+delays on read such as a tape archiver or other type of jukebox system.
+The primary difference between archival and standalone is internal timeout
+mechanism for network requests.
 Otherwise, the configuration is the same:
 
 	resource tapearchiver {
@@ -48,11 +46,10 @@ Otherwise, the configuration is the same:
 
 ## Cluster "non shared" I/O system (CNOS)
 
-The CNOS I/O type is used for binding logical sets of standalone nodes
-into a "single" resource (for organizational purposes).
+The CNOS I/O type is used for binding logical sets of standalone nodes into a
+"single" resource (for organizational purposes).
 For instance, 4 I/O nodes, each with local storage, may be bound into a
-"single" I/O resource for easier facilitation of striping and load
-balancing:
+"single" I/O resource for easier facilitation of striping and load balancing:
 
 	site PSC {
 		resource ios0 {
@@ -93,12 +90,13 @@ balancing:
 			id	= 1000;
 			ios	= ios0@PSC, ios1@PSC, ios2@PSC, ios3@PSC;
 		}
+
 		...
 	}
 
-When a client selects `ios_cnos@PSC` as its preferred I/O system, writes
-will be load balanced amongst the available members of the CNOS.
-Selection of the preferred I/O system is done via `slcfg(5)`
-configuration or during runtime via `msctl(8)`:
+When a client selects `ios_cnos@PSC` as its preferred I/O system, writes will
+be load balanced amongst the available members of the CNOS.
+Selection of the preferred I/O system is done via `slcfg(5)` configuration or
+during runtime via `msctl(8)`:
 
-	# msctl -p pref_ios=ios_cnos@PSC
+	# msctl -p sys.pref_ios=ios_cnos@PSC
