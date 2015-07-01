@@ -109,6 +109,7 @@ following packages:
   SLASH2 distribution repository and can be built with:
 
   ```sh
+$ git clone https://github.com/pscedu/distrib.fuse distrib/fuse
 $ cd distrib/fuse
 $ ./configure
 $ make
