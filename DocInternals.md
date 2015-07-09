@@ -20,6 +20,5 @@
 * [Remote Procedure Calls RPC](DocRPC)
 * [SLASH2 Configuration slcfg Parser](DocSlcfg)
 * [Disk usage accounting](DocStatBlocks)
-* [Troubleshooting SLASH2 deployment problems](DocTroubleshooting)
 * [Truncation Handling](DocTruncate)
 * [Update scheduler](DocUpsch)

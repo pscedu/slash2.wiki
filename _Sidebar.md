@@ -8,6 +8,7 @@
  * [Configuration](DocConfig)
  * [Deployment](DocDeploy)
  * [Administration](DocAdmin)
+ * [Troubleshooting](DocTroubleshooting)
  * [Internals](DocInternals)
 * [Development Blog](Blog)
 * [FAQ](FAQ)

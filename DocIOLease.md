@@ -5,36 +5,37 @@
 The metadata server must bind bmaps to specific I/O nodes in order
 guaranteeing the correctness of the bmap's CRC table (which is stored on
 the MDS).
-At the moment, the most straight forward way for tracking and verifying
-these bindings is to log them on the metadata server.
+At the moment, the most straightforward way for tracking and verifying
+these bindings is to log them on stable storage.
 This ensures that in the event of a crash the MDS can reliably determine
 the existing bmap &harr; ION relationships.
 
-The processes described here primarily apply to write-enabled bmaps.
-Read-only bmaps are only tracked in memory for cache coherency purposes
-and are only managed when the mode of the bmap is changed from read-only
-to read-write.
+The operations described here primarily apply to write-leased bmaps.
+Read-only bmap leases are only tracked in memory for cache coherency
+purposes and are only managed when the mode of the bmap is changed from
+read-only to read-write.
 In this case the clients are routed to the same ION and instructed to
-use direct I/O.
+use direct I/O to maintain strong consistency.
 
 ## Bmap Write Assignment Procedure
 
 For now we choose a protocol which requires the client to ask the MDS
-for a write bmap.
-Upon receiving a bmap-write request, the MDS does the following:
+for a bmap write lease.
+Upon receiving a bmap-write request (`SRMT_GETBMAP`), the MDS does the
+following:
 
-* Determines if the bmap is already active.
+* Determines if the bmap is already leased by another client.
 * If the bmap is already open for writing then an ION has already been
-  chosen and its identifier is returned to the client.
-* Open for read, then the most appropriate ION must be chosen based on
-  the location of the readers.
+  chosen and its ID is returned to the client.
+* If the bmap is already open for read-only activity, then the most
+  appropriate ION is chosen based on the location of the readers.
 * In any case where multiple writers exist, or several readers and a
-  writer are present, the clients and ION must work in direct IO (DIO)
+  writer are present, the clients and ION must work in direct I/O (DIO)
   mode to preserve coherency.
 * For inactive bmaps, the MDS sends a request to the chosen ION (based
   on the client's IOS preference) which contains a key for write access.
-* Upon successful reply, the MDS returns the ION number and key to the
-  client.
+* Upon successful reply, the MDS returns the ION ID and an access key
+  (AKA a bmap descriptor) to the client.
 * At this point, the client is permitted to issue writes to the ION for
   the given bmap and,
 * The ION is now permitted to issue CRC updates to the MDS for this
@@ -144,8 +145,8 @@ Dealing with write-enabled bmaps is a more complicated issue because of
 MDS involvement and the possible presence of other writers.
 If the MDS has already issued an HLD, or is in the process, then the
 bmap may be reassigned.
-Otherwise the MDS does not agree with the client on the state of the ION
-- it goes without saying that this situation is problematic.
+Otherwise the MDS does not agree with the client on the state of the
+ION - it goes without saying that this situation is problematic.
 To handle this case today, the MDS will only reassign the bmap if he has
 issued an HLD for the failed ION.
 

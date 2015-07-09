@@ -9,6 +9,7 @@ all:
 			[ x$$i = xDocDeploy.md ] && continue;		\
 			[ x$$i = xDocInternals.md ] && continue;	\
 			[ x$$i = xDocPapers.md ] && continue;		\
+			[ x$$i = xDocTroubleshooting.md ] && continue;	\
 			printf '* [';					\
 			head -n 1 $$i | sed 's/# //' |			\
 			    tr -dc 'A-Z0-9a-z ';			\
