@@ -2,8 +2,8 @@
 
 ## Overview
 
-SLASH2 is an open source wide area network friendly distributed file
-system featuring multi residency at the file chunk level, system-managed
+SLASH2 is an open source wide area network (WAN)-friendly distributed file
+system featuring data multi-residency, system-managed
 data transfer, inline checksum verification, and much more.
 
 ## The Problem
