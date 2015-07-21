@@ -205,7 +205,7 @@ When performing updates, ensure you have the latest updates pulled to your local
 Next, run src-upd and select the deployment and hosts that need to
 receive updates (or leave blank to specify all machines in the deployment):
 
-	$ ./src-upd fuax
+	$ ./src-upd faux
 
 New binaries should now be installed on each machine.
 The final procedure is to restart the services on each machine:
