@@ -294,30 +294,3 @@ zpools, ZFS reports such conditions via zpool status.  It is integral to
 have a monitoring/notification framework in place to alert
 administrators to take action on failing disks to avoid further
 degradation and potential data loss.
-
-6.3.  SLASH2 Software Updates
-
-There is a tool to ease application of SLASH2 software stack updates to
-the SuperCell deployment.  The tool is called src-upd and is available
-within the SLASH2 source tree itself.
-
-First, obtain a clone of the SLASH2 code base on the local machine you
-will manage the updates from (i.e. workstation or laptop):
-
-	$ git clone https://github.com/pscedu/src-upd.git
-
-Next, run src-upd and select the deployment and hosts that need to
-receive updates (usually all participating machines):
-
-	$ ./src-upd pittsam
-
-New binaries should be available in the work directories on each
-machine.  The final procedure is to install and restart the respective
-binaries on each machine:
-
-$ ssh $machine
-$ cd /path/to/slash2/src
-$ sudo make install
-$ sudo pkill sliod                   # for IOS nodes
-$ sudo pkill slashd                  # for MDS nodes
-$ sudo umount /supercell             # for clients
