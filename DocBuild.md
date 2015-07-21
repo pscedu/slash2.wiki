@@ -72,7 +72,7 @@ having one mechanism for pushing updates to machines in a SLASH2
 deployment, the SLASH2 build framework supports specification of local
 infrastructure.
 
-In the last example above, the path `inf/$DEPLOYMENT/slcfg` refers to a
+In the example above, the path `inf/$DEPLOYMENT/slcfg` refers to
 a SLASH2 deployment configuration file (`slcfg`) that is version tracked
 in a separate repository from SLASH2 or PFL, or any other PSC
 repository.
