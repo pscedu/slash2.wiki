@@ -3,9 +3,9 @@
 This document describes the various administrative operations involved
 in a SLASH2 deployment.
 
-1.  Deployment Infrastructure
+## 1.  Deployment Infrastructure
 
-1.1.  SLASH2 Metadata Server(s)
+### 1.1.  SLASH2 Metadata Server(s)
 
 One or more SLASH2 MDS servers (machines running slashd) are needed.
 These machines need storage for the SLASH2 file system metadata.  This
@@ -19,7 +19,7 @@ creation.  Refer to slashd(8) for more details.
 See Metadata Backups and Snapshots for discussion on how to protect this
 critical metadata against loss.
 
-1.2.  SLASH2 I/O servers
+### 1.2.  SLASH2 I/O servers
 
 One or more SLASH2 I/O servers are necessary which actually store the
 data in the SLASH2 deployment.  Typical installations use modern Linux
@@ -31,7 +31,7 @@ zpools.  In this scenario, multiple instances of sliod will run on the
 same system.  Under these configurations, an IP address is necessary for
 each sliod instance.
 
-1.3.  Clients
+### 1.3.  Clients
 
 These machines run the SLASH2 client daemon software `mount_slash`, which
 may run on a variety of machines, the only requirement being modern FUSE
@@ -48,7 +48,7 @@ without interfering with user workloads.
 Test machines, to roll out configuration/system changes and test
 workloads in a nondisruptive manner to the rest of the deployment.
 
-1.4.  Auxiliary/Management
+### 1.4.  Auxiliary/Management
 
 syslog servers, for aggregating all SuperCell activity information to a
 central location for analysis, reporting, etc.
@@ -59,7 +59,7 @@ replication, etc.)
 Nagios servers, for monitoring health of various SuperCell machines.
 MDFS mirroring nodes, for scans, dumps, reports, etc.
 
-2.  Metadata FS Snapshots and Backups
+## 2.  Metadata FS Snapshots and Backups
 
 This section outlines very basic instructions on getting familiar with
 ZFS snapshotting capabilities.  This is important for a SuperCell
@@ -70,7 +70,7 @@ administering it.
 While slashd is running, zfs and zpool commands will work the same way
 as one would expect under any other ZFS installation.
 
-2.1.  Terminology
+### 2.1.  Terminology
 
 The notion of a snapshot in ZFS is a near-instantaneous copy-on-write
 clone of the entire zpool at a given point in time.  The snapshot has a
@@ -87,7 +87,7 @@ compression tool such as pbzip2 or pxz.)  An incremental snapshot stream
 is made relative to an existing snapshot, similar to a logical diff of
 file system changes.
 
-2.2.  Snapshotting a ZFS file system
+### 2.2.  Snapshotting a ZFS file system
 
 A snapshot can be made of the entire MDFS reflecting the current moment
 in time:
@@ -102,7 +102,7 @@ snapshot (i.e. import and fully recover state in the live file system).
 More details on how snapshots work are available in a variety of ZFS
 documentation/guides.
 
-2.3.  Listing ZFS snapshots
+### 2.3.  Listing ZFS snapshots
 
 All snapshots held in a zpool can be listed:
 
@@ -113,7 +113,7 @@ NAME                 USED  AVAIL  REFER  MOUNTPOINT
 s2_mdfs@snaptest0    0     -      64.5K  -
 ```
 
-2.4.  Exporting a ZFS snapshot to a stream file
+### 2.4.  Exporting a ZFS snapshot to a stream file
 
 To externalize a snapshot into a stream, an action necessary for proper
 backup maintenance, run:
@@ -136,7 +136,7 @@ It is the advice of the authors to create a periodic (cron) process to
 automatically create these streams and back them up on other hosts for
 file system analysis and disaster recovery.
 
-2.5.  Incremental snapshot stream for MDFS mirroring nodes
+### 2.5.  Incremental snapshot stream for MDFS mirroring nodes
 
 When synchronizing clones of ZFS file systems, instead of serializing
 full snapshots, the ZFS incremental snapshot feature can leveraged,
@@ -151,13 +151,13 @@ the updating:
 # scp $snapfn destination:$snapfn
 ```
 
-2.6.  Verifying a snapshot stream
+### 2.6.  Verifying a snapshot stream
 
 The zstreamdump(8) command may be used to verify that a ZFS snapshot
 stream was properly generated and can be expected to be used to rebuild
 a file system from backup (in ZFS terminology: “received”).
 
-2.7.  Recovering a zpool from a snapshot stream
+### 2.7.  Recovering a zpool from a snapshot stream
 
 For disaster recovery, the MDFS zpool needs to be rebuilt and the data
 imported back in from a recent full snapshot stream:
@@ -173,7 +173,7 @@ imported back in from a recent full snapshot stream:
 
 Once this is complete, unmount `/s2_mdfs`, kill `zfs-fuse`, and relaunch `slashd`.
 
-3.  System Activity Logging
+## 3.  System Activity Logging
 
 3.1.  Log sources
 
