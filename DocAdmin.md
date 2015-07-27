@@ -326,7 +326,7 @@ ios# slictl stop
 > If an IOS is running multiple instances of the `sliod` SLASH2 I/O service,
 > be careful to select which daemon to stop.
 >
-> The =slictlN= script is included in the SLASH2 distribution to direct control
+> The =utils/slictlN= script is included in the SLASH2 distribution to direct control
 > requests to a specific daemon instance.
 
 #### 6.3.1.  Stopping the MDS Service
