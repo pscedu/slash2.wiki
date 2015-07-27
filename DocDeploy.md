@@ -1,35 +1,15 @@
 # Deploying SLASH2
 
-This document describes process of deploying SLASH2 services for a
-SLASH2 file system deployment.
-
-## Overview
-
-There are three types of components present in a SLASH2 deployment:
-
-* metadata service ("MDS", named `slashd(8)`)
-* I/O service (named `sliod(8)`)
-* client service (named `mount_slash(8)`).
-
-The `sladm(7)` manual provides a good overview of how to configure each
-service type.
-Basically, there are three major steps to configure a SLASH2 deployment:
-
-* A metadata server (MDS) machine must be set up to run the SLASH2 MDS
-  service provided by the daemon `slashd(8)`.
-  This service requires a ZFS pool (zpool) to store the system metadata.
-  Before operation, the zpool must be formatted with `slmkfs(8)`.
-  In addition, storage for the operations journal is needed for the MDS
-  daemon to track on-going operations persistently.
-* At least one I/O node must be set up that will run `sliod(8)`.
-  `sliod` can contribute any existing POSIX file system to the SLASH2
-  deployment it is a member of after "formatting" with `slmkfs(8)`.
-  The formatting process simply creates a directory hierarchy under which
-  `sliod` can operate.
-* At least one client service must be set up that will run
-  `mount_slash(8)`.
+This document describes process of deploying services for a SLASH2 file
+system deployment.
+Refer to DocOverview for a primer on SLASH2 deployment basics.
 
 ## MDS
+
+This service requires a ZFS pool (zpool) to store the system metadata
+(file system namespace, file attributes, etc.).
+In addition, storage for the operations journal is needed for the MDS
+daemon to track on-going operations persistently.
 
 ### Starting slashd
 
