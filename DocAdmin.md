@@ -175,7 +175,7 @@ Once this is complete, unmount `/s2_mdfs`, kill `zfs-fuse`, and relaunch `slashd
 
 ## 3.  System Activity Logging
 
-3.1.  Log sources
+### 3.1.  Log sources
 
 All machines participating in the SuperCell deployment (MDS, IOS, and
 clients) should send all of their syslog messages to “syslog servers” to
@@ -189,13 +189,16 @@ all activity logged by the SLASH2 `mount_slash` client software.
 Note: the @ denotes UDP for the transport whereas @@ denotes TCP.  TCP
 is recommended but may not be supported by all systems.
 
-3.2.  Log activity
+### 3.2.  Log activity
 
 Having a periodic test to ensure healthy service e.g. through a daily
 file access (read/write) cronjob is helpful as each component will
 register baseline activity to show up in the log processing system.
 
-3.3.  Log servers
+The SLASH2 source code tree contains =utils/slash2_check.py= which performs a basic
+system health check and sends reports to a Nagios server.
+
+### 3.3.  Log servers
 
 We have two log servers: arclog0.psc.edu & arclog1.psc.edu
 Log messages should be sent to BOTH servers so that we don't lose them (e.g. in case one server is down)
@@ -212,15 +215,15 @@ Logs copied to /arc/logs/server/arclog(0,1)
 Logs are copied to this archiver directory
 Changes can be made in /SYSTEM.CONF to set the copies to DAILY from WEEKLY
 
-4.  Reporting
+## 4.  Reporting
 
-4.1.  File System Usage Reporting
+### 4.1.  File System Usage Reporting
 
 You may find that you want to track and report various aspects of your
 file system including the current state of the system as well as the
 daily change (via syslog).
 
-4.2.  Current state reporting
+### 4.2.  Current state reporting
 
 The dumpfid tool included in the SLASH2 distribution traverses the file
 system and reports the attributes of each file encountered.  It can
@@ -236,7 +239,7 @@ to exploit parallelism provided by the underlying storage hardware
   '%g %u %s %Tm<%Y-%m-%dT%H:%M:%S> %m %f'$'\n' /s2_mdfs_mirror/$user
 ```
 
-4.3.  Log Reporting
+### 4.3.  Log Reporting
 
 You can use syslogs with simple event correlator (SEC) to track what the
 filesystem is doing in real time.  You can track reads, writes, deletes,
@@ -251,9 +254,9 @@ Sample Reports  (see Appendix A for a sample PSC report):
 * Compression Ratio
 * Current state of file system: usage by group, user, file count, GB used
 
-5.  Monitoring
+## 5.  Monitoring
 
-5.1.  Nagios
+### 5.1.  Nagios
 
 Nagios is an extensible monitoring framework.  A Nagios deployment
 consists of two components:
@@ -267,7 +270,7 @@ included in the SLASH2 source distribution.  This script is configured
 to run out of a cronjob periodically, such as every 5 minutes.  This
 script only requires Python and the send_nsca Nagios client utility.
 
-5.2.  Other Frameworks
+### 5.2.  Other Frameworks
 
 SEC – Simple Event Correlator for reacting to log events -
 http://simple-evcorr.sourceforge.net/SEC-tutorial/article.html
@@ -276,9 +279,9 @@ Ganglia is a third party rather feature complete monitoring package that
 is easy to install and can provide a number of useful performance
 observability stats: http://ganglia.sourceforge.net/
 
-6.  System Maintenance
+## 6.  System Maintenance
 
-6.1.  IOS scrubbing
+### 6.1.  IOS scrubbing
 
 On the constituent I/O servers, periodic scrubbing of the zpools is
 recommended.  Scrubbing in ZFS is a process where the file system itself
@@ -287,10 +290,50 @@ process, any consistency errors discovered are fixed.
 
 The command zpool scrub $poolname initiates this process.
 
-6.2.  IOS/MDFS backend file system degradation detection
+### 6.2.  IOS/MDFS backend file system degradation detection
 
 When errors are encountered on the underlying hardware comprising
 zpools, ZFS reports such conditions via zpool status.  It is integral to
 have a monitoring/notification framework in place to alert
 administrators to take action on failing disks to avoid further
 degradation and potential data loss.
+
+### 6.3.  Downtime
+
+To bring the system fully offline, all services must be stopped.
+Bringing only pieces of the deployment down at one time will only cripple the service.
+Generally, the client service (`mount_slash`) on all hosts is stopped first,
+then I/O servers, then finally MDS servers.
+
+#### 6.3.1.  Stopping the Client Service
+
+To stop the SLASH2 client service `mount_slash`:
+
+```
+client# pkill mount_slash
+```
+
+> If a client host is mounting multiple SLASH2 file systems, be careful as this
+> command will indiscriminately stop all SLASH2 client services.
+
+#### 6.3.1.  Stopping the I/O Service
+
+To stop the SLASH2 I/O service `sliod`:
+
+```
+ios# slictl stop
+```
+> If an IOS is running multiple instances of the `sliod` SLASH2 I/O service,
+> be careful to select which daemon to stop.
+>
+> The =slictlN= script is included in the SLASH2 distribution to direct control
+> requests to a specific daemon instance.
+
+#### 6.3.1.  Stopping the MDS Service
+
+> If is generally recommended to perform a snapshot and backup of the metadata
+> before stopping the MDS service in case system change renders the service unavailable.
+
+```
+mds# slmctl stop
+```
