@@ -260,7 +260,7 @@ client# pkill mount_slash
 > If a client host is mounting multiple SLASH2 file systems, be careful as this
 > command will indiscriminately stop all SLASH2 client services.
 
-#### 6.3.1.  Stopping the I/O Service
+#### 6.3.2.  Stopping the I/O Service
 
 To stop the SLASH2 I/O service `sliod`:
 
@@ -273,7 +273,7 @@ ios# slictl stop
 > The =utils/slictlN= script is included in the SLASH2 distribution to direct control
 > requests to a specific daemon instance.
 
-#### 6.3.1.  Stopping the MDS Service
+#### 6.3.3.  Stopping the MDS Service
 
 > If is generally recommended to perform a snapshot and backup of the metadata
 > before stopping the MDS service in case system change renders the service unavailable.
@@ -281,3 +281,51 @@ ios# slictl stop
 ```
 mds# slmctl stop
 ```
+
+### 6.3.4.  Administratively disabling certain I/O systems
+
+#### Short term/temporarily (one daemon instance lifetime)
+
+To disable write I/O lease assignments from being made to a particular
+I/O system:
+
+```
+mds# slmctl -p resources.$SITE.$IOS_RESOURCE.disable_bia=1
+```
+
+"bia" here stands for "bmap <-> IOS assignment".
+"IOS" here means I/O system (i.e. a `sliod` instance).
+In SLASH2, an assignment means write I/O is bound to a particular I/O system.
+Note that read I/O leases are not bound to any particular IOS and the client may
+choose which IOS to access the desired data.
+
+To determine whether write lease assignments are enabled to any `sliod` instance
+on the `ios0` server, query each `sliod` instance:
+
+```
+mds# slmctl -p resources.$SITE.ios0s0.disable_bia
+mds# slmctl -p resources.$SITE.ios0s1.disable_bia
+mds# slmctl -p resources.$SITE.ios0s2.disable_bia
+mds# slmctl -p resources.$SITE.ios0s3.disable_bia
+mds# slmctl -p resources.$SITE.ios0s4.disable_bia
+mds# slmctl -p resources.$SITE.ios0s5.disable_bia
+mds# slmctl -p resources.$SITE.ios0s6.disable_bia
+```
+
+Or simply:
+
+```
+mds# slmctl -p resources.$SITE | grep $ios0.*disable_bia
+```
+
+#### Long term/permanent (persistent across daemon instances)
+
+Modify the SLASH2 configuration file, normally stored in `projects/inf/$DEPLOYMENT/slcfg`
+and add the following to the desired sliod entry:
+
+```
+flags = "disable_bia";
+```
+
+Note to commit any changes to the deployment configuration after such a change and to
+push out all relevant hosts.
