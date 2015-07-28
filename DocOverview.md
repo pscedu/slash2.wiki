@@ -55,16 +55,17 @@ These hosts run the SLASH2 client daemon software `mount_slash`, which
 may run on a variety of machines, the only requirement being modern FUSE
 support (Linux, IllumOS, BSD, MacOS X):
 
-* Dedicated front-end machines, which have exclusive access to the
-  SuperCell for users.
+* Dedicated front-end machines, which solely provide access to the
+  SLASH2 file system for users.
 
-* Compute resources, so jobs can access data from the SuperCell directly.
+* Compute resources, so jobs can access data residing in the SLASH2
+  file system directly.
 
 * Administrative nodes, for any administration that needs to be
   performed without interfering with user workloads.
 
 * Test machines, to roll out configuration/system changes and test
-  workloads in a nondisruptive manner to the rest of the deployment.
+  workloads in a non-disruptive manner to the rest of the deployment.
 
 ### Auxiliary/Management Nodes
 
@@ -76,6 +77,7 @@ Other types of nodes may be present in a production SLASH2 deployment:
 * database servers, for tracking historical activity.  SEC servers, for
   performing actions in response to events (data replication, etc.)
 
-* Nagios servers, for monitoring health of various SuperCell machines.
+* Nagios/Icinga/etc. servers, for monitoring health of various machines
+  in the deployment.
 
 * MDFS mirroring nodes, for scans, dumps, reports, etc.
