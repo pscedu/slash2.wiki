@@ -12,12 +12,14 @@ The convention for the locate of SLASH2 runtime information is
 `/local/$DEPLOYMENT.s2/`.
 This directory will contain logfiles, corefiles, and SLASH2
 configuration.
+This location can be changed by changing the `$INST_BASE` make setting
+in `mk/local.mk` relative to the root of the PFL source tree.
 
 ## Obtaining the Source Code
 
 First obtain the PFL source code then SLASH2:
 
-	$ cd /usr/local/src		# or whereever desired
+	$ cd /usr/local/src		# or wherever desired
 	$ git clone https://github.com/pscedu/pfl psc-projects
 	$ cd psc-projects
 	$ git clone https://github.com/pscedu/slash2
@@ -30,14 +32,13 @@ Such customizations can be added to `mk/local.mk`:
 
 ```sh
 $ cat mk/local.mk
-DEVELPATHS=0			# disable developer knobs
-INST_BASE=/usr/local		# defaults to /usr/psc
+INST_BASE=/usr/local		# defaults to /local
 ```
 
 <!-- ` -->
 
-By default, `INST_BASE` defaults to `/usr/psc`, so it may be desirable
-to add `/usr/psc/bin` and `/usr/psc/sbin` to `$PATH` and `/usr/psc/man`
+By default, `INST_BASE` defaults to `/local`, so it would be desirable
+to add `/local/bin` and `/local/sbin` to `$PATH` and `/local/man`
 to `$MANPATH`, etc.
 
 Next, select which component(s) of SLASH2 are needed for the target
@@ -57,13 +58,6 @@ $ cat slash2/mk/local.mk
 SLASH_MODULES= ion cli
 ```
 
-Also, to enable the installer to pick up the SLASH2 configuration file:
-
-```sh
-$ cat slash2/mk/local.mk
-SLCFGV=inf/$DEPLOYMENT/slcfg:/usr/local/$DEPLOYMENT.s2/var
-```
-
 ### Version-tracked Site Settings
 
 As it is desirable to version track settings for your site as well as
@@ -72,7 +66,22 @@ having one mechanism for pushing updates to machines in a SLASH2
 deployment, the SLASH2 build framework supports specification of local
 infrastructure.
 
-In the example above, the path `inf/$DEPLOYMENT/slcfg` refers to
+For example, to install a deployment configuration in tandem with the
+rest of a SLASH2 installation:
+
+```
+$ cat inf/$DEPLOYMENT/Makefile
+ROOTDIR=../..
+include ${ROOTDIR}/Makefile.path
+
+include ${PFLMK}
+
+install-hook:
+        @${INST} -m 644 $DEPLOYMENT.dcfg ${INST_BASE}/pfl_daemon.cfg/
+        @${INST} -m 644 $DEPLOYMENT.slcfg ${INST_BASE}/$DEPLOYMENT.s2/slcfg
+```
+
+Here, the path `inf/$DEPLOYMENT/slcfg` refers to
 a SLASH2 deployment configuration file (`slcfg`) that is version tracked
 in a separate repository from SLASH2 or PFL, or any other PSC
 repository.
@@ -146,7 +155,7 @@ to GNU make.
 
 If the build finished without errors, congratulations on compiling the
 SLASH2 source code!
-All files will install into `/usr/psc` by default.
+All files will install into `/local` by default.
 Administrators may now proceed deploying SLASH2 by consulting
 `sladm(7)`.
 
