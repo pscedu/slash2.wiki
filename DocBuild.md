@@ -99,6 +99,7 @@ following packages:
 * [GNU make](http://www.gnu.org/software/make)
 * [libgcrypt](http://directory.fsf.org/project/libgcrypt/)
 * pkg-config
+* readline
 * byacc (Berkeley yacc is known to work)
 * lex (GNU flex is known to work)
 * ncurses
