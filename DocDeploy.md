@@ -178,12 +178,14 @@ This example uses the `faux` deployment:
 
 	$ git clone ssh://local-git-server/g/inf.faux inf/faux
 
-When performing updates, ensure you have the latest updates pulled to your local clones:
+When performing updates, ensure you have the latest updates pulled to
+your local clones:
 
 	$ make up
 
-Next, run src-upd and select the deployment and hosts that need to
-receive updates (or leave blank to specify all machines in the deployment):
+Next, run `src-upd` and select the deployment and hosts that need to
+receive updates (or leave blank to specify all machines in the
+deployment):
 
 	$ ./src-upd faux
 
@@ -191,8 +193,7 @@ New binaries should now be installed on each machine.
 The final procedure is to restart the services on each machine:
 
 ```
-laptop$ ssh host
-host$ sudo pkill sliod                   # for IOS nodes
-host$ sudo pkill slashd                  # for MDS nodes
-host$ sudo pkill mount_slash             # for clients
+ios# pkill sliod                   # for IOS nodes
+mds# pkill slashd                  # for MDS nodes
+cli# pkill mount_slash             # for clients
 ```

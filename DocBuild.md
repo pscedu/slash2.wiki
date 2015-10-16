@@ -22,7 +22,7 @@ First obtain the PFL source code then SLASH2:
 	$ cd /usr/local/src		# or wherever desired
 	$ git clone https://github.com/pscedu/pfl psc-projects
 	$ cd psc-projects
-	$ git clone https://github.com/pscedu/slash2
+	$ make scm-fetch:slash2
 
 ## Local Customizations
 
@@ -77,8 +77,8 @@ include ${ROOTDIR}/Makefile.path
 include ${PFLMK}
 
 install-hook:
-        @${INST} -m 644 $DEPLOYMENT.dcfg ${INST_BASE}/pfl_daemon.cfg/
-        @${INST} -m 644 $DEPLOYMENT.slcfg ${INST_BASE}/$DEPLOYMENT.s2/slcfg
+	@${INST} -m 644 $DEPLOYMENT.dcfg ${INST_BASE}/pfl_daemon.cfg/
+	@${INST} -m 644 $DEPLOYMENT.slcfg ${INST_BASE}/$DEPLOYMENT.s2/slcfg
 ```
 
 Here, the path `inf/$DEPLOYMENT/slcfg` refers to
@@ -119,7 +119,6 @@ following packages:
   SLASH2 distribution repository and can be built with:
 
   ```sh
-$ git clone https://github.com/pscedu/distrib.fuse distrib/fuse
 $ cd distrib/fuse
 $ ./configure
 $ make
