@@ -144,7 +144,7 @@ PKG_CONFIG_PATH=/usr/local/fuse
 
 Finally, build the SLASH2 software with `gmake`:
 
-```sh
+```
 $ make build
 $ sudo make install
 ```
@@ -162,6 +162,13 @@ Administrators may now proceed deploying SLASH2 by consulting
 If errors were encountered, please report, providing error details
 and operating system information and version, to the [development
 mailing list](Contact).
+
+For an MDS, `zfs-fuse` will also need to be installed:
+
+```
+$ cd zfs-fuse
+$ sudo make install
+```
 
 ### System reconfiguration
 

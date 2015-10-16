@@ -115,7 +115,8 @@ imported back in from a recent full snapshot stream:
   zfs recv -F s2_mdfs
 ```
 
-Once this is complete, unmount `/s2_mdfs`, kill `zfs-fuse`, and relaunch `slashd`.
+Once this is complete, unmount `/s2_mdfs`, kill `zfs-fuse`, and relaunch
+`slashd`.
 
 ## 3.  System Activity Logging
 
