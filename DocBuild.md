@@ -24,6 +24,10 @@ First obtain the PFL source code then SLASH2:
 	$ cd psc-projects
 	$ make scm-fetch:slash2
 
+If you want to use slash2 stable tree, use the following command instead:
+
+        $ git clone https://github.com/pscedu/slash2-stable your-work-directory        
+
 ## Local Customizations
 
 Local customization may be necessary to adapt the code base for a
