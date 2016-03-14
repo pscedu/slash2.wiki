@@ -24,9 +24,13 @@ First obtain the PFL source code then SLASH2:
 	$ cd psc-projects
 	$ make scm-fetch:slash2
 
-If you want to use slash2 stable tree, use the following command instead:
+There is a separately maintained repository that is only updated when a
+slate of regressions are known to pass, so it lags behind cutting edge
+development but is considered more stable.
+To access this repository, use:
 
-        $ git clone https://github.com/pscedu/slash2-stable your-work-directory        
+	$ git clone https://github.com/pscedu/slash2-stable
+	$ cd slash2-stable
 
 ## Local Customizations
 
