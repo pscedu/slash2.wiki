@@ -89,7 +89,7 @@ Work requests in the same class have the same likelihood of being
 selected and are selected randomly across the number of users and groups
 in the request queue in accordance with the maximum limits for each IOS
 imposed by the engine as described above.
-The class levels are so designed to give administrator priority, which
+The class levels are so designed to give administration priority, which
 takes first precedence, as well as user priority for enqueued activity.
 
 When a piece of work is processed, the IOS is contacted and instructed
@@ -98,8 +98,17 @@ In the case of arranging a replication between a source and destination
 IOS, the destination is instructed told where to pull from (i.e. the
 source IOS), as the arrangements provided by the MDS are respectful of
 any queue lengths and bandwidth reservation policies.
+
+The queue lengths heuristic tracks an estimate of ingress, egress, and
+aggregate activity occurring at each IOS.  These estimates are
+continually updated by the IOS themselves when RPC traffic is inflight,
+and these updates are sent frequently during communication with the MDS.
+If the queues reach a certain limit, the MDS considers the IOS too busy
+to schedule additional work until the IOS reports free space in a
+subsequent update.
+
 Metadata in the MDS is updated so any such operations do not reoccur and
-are remembered in case communication is severed and needs to be reissued
+are persistent in case communication is severed and needs to be reissued
 once the link becomes available once again.
 All replication activity is idempotent since the MDS is the single point
 of authority for such data consistency.
