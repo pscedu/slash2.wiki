@@ -57,7 +57,8 @@ Support for POSIX backend storage systems as well as a number of non
 POSIX backend storage systems makes SLASH2 an excellent solution for
 varied and heterogeneous environments.
 
-More information is available in our [white paper](https://github.com/pscedu/slash2/blob/master/doc/slash2.pdf).
+More information is available in the
+[SLASH2 white paper](//pscedu.github.io/slash2/papers/SLASH2-white-paper.pdf).
 
 ## Technical System Architecture
 
