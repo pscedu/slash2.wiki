@@ -1,7 +1,7 @@
 # Contact
 
 ## Background
-The SLASH2 file system is developed by [PSC](http://www.psc.edu/)’s [Advanced Systems](help@psc.edu) group.
+The SLASH2 file system is developed by [PSC](http://www.psc.edu/)’s [Advanced Systems](https://www.psc.edu/index.php/research) group.
 
 ## Mailing Lists
 
