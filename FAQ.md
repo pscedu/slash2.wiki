@@ -60,6 +60,11 @@ One configurable TCP port must be open for inbound and outbound access among all
 This means all MDS, IOS, and client nodes must be configured for inbound and outbound TCP access on a selected port.
 
 ### What is the current and future planned security architecture of SLASH2?
-mapfiles
+Slash2 supports UID/GID mappings. It will support Kerberos in the future.
 
 ### How can I tune the memory usage of SLASH2 daemons?
+See man pages of slash2 specific tools (i.e., msctl, slictl, and slmctl).
+
+### How can I tune the memory usage of SLASH2 daemons?
+
+Please see the following document: https://docs.google.com/document/d/1CNULVXrltMBdYQ3SyizROc73O_qBSaB0AJgUtFim6ms/edit#
