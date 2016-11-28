@@ -55,9 +55,9 @@ There are two types of snapshot streams: full and incremental (or “partial”)
 
 A snapshot can be made of the entire MDFS reflecting the current moment in time:
 
-# DSTAMP = `date +%Y-%m-%d_%H:%M:%S`
+$# DSTAMP = `date +%Y-%m-%d_%H:%M:%S`
 
-# zfs snapshot s2_mdfs@$DSTAMP
+$# zfs snapshot s2_mdfs@$DSTAMP
 
 Again, snapshots in ZFS apply to the entire file system; i.e. they cannot be made on a single subdirectory tree or individual file.  The state for a snapshot is held internally inside the zpool.  The zfs send and zfs recv commands can be used to externalize or re-internalize a snapshot (i.e. import and fully recover state in the live file system).  More details on how snapshots work are available in a variety of ZFS documentation/guides.
 
