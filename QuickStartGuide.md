@@ -55,9 +55,9 @@ There are two types of snapshot streams: full and incremental (or “partial”)
 
 A snapshot can be made of the entire MDFS reflecting the current moment in time:
 
-$# DSTAMP = `date +%Y-%m-%d_%H:%M:%S`
+># DSTAMP = `date +%Y-%m-%d_%H:%M:%S`
 
-$# zfs snapshot s2_mdfs@$DSTAMP
+># zfs snapshot s2_mdfs@$DSTAMP
 
 Again, snapshots in ZFS apply to the entire file system; i.e. they cannot be made on a single subdirectory tree or individual file.  The state for a snapshot is held internally inside the zpool.  The zfs send and zfs recv commands can be used to externalize or re-internalize a snapshot (i.e. import and fully recover state in the live file system).  More details on how snapshots work are available in a variety of ZFS documentation/guides.
 
@@ -65,7 +65,7 @@ Again, snapshots in ZFS apply to the entire file system; i.e. they cannot be mad
 
 All snapshots held in a zpool can be listed:
 
-# zfs list -t snapshot
+># zfs list -t snapshot
 NAME                 USED  AVAIL  REFER  MOUNTPOINT
 s2_mdfs@$DSTAMP       0     -      64.5K  -
 
@@ -73,12 +73,12 @@ s2_mdfs@$DSTAMP       0     -      64.5K  -
 
 To externalize a snapshot into a compressed stream, an action necessary for proper backup maintenance, run:
 
-# zfs send s2_mdfs@$DSTAMP | nice bzip2 -7 -> \
+># zfs send s2_mdfs@$DSTAMP | nice bzip2 -7 -> \
 
   /local/snapshots/full/s2_mdfs@$DSTAMP.snap.bz2
 
 
-# ls -lFah /local/snapshots/full/s2_mdfs@$DSTAMP.snap.bz2
+># ls -lFah /local/snapshots/full/s2_mdfs@$DSTAMP.snap.bz2
 -rw-r--r--  1 root  wheel    80k Jun  8 19:42 s2_mdfs@$DSTAMP-snap
 
 As the metadata constitutes all data except for actual user data, the footprint is several orders of magnitude less than the SuperCell data volume.  Still, the space can grow, so it is advisable to compress the streams.  Snappy, bzip2, xz, etc. and the parallel versions of these tools are great things to have in the toolchain.
@@ -89,15 +89,15 @@ It is the advice of the authors to create a periodic (cron) process to automatic
 
 When synchronizing clones of ZFS file systems, instead of serializing full snapshots, the ZFS incremental snapshot feature can leveraged, reducing export, transfer, and import time and resources.  An incremental snapshot stream is made relative to another snapshot.  This stream can then be copied to other machines and imported to facilitate the updating:
 
-# PREV_SNAP=`zfs list -t snapshot | grep s2_mdfs | tail -1 | awk '{print $1}'`
+># PREV_SNAP=`zfs list -t snapshot | grep s2_mdfs | tail -1 | awk '{print $1}'`
 
-# CURRENT=`date +%Y-%m-%d_%H:%M`
+># CURRENT=`date +%Y-%m-%d_%H:%M`
 
-# snapfn=$snapdir/partial/s2_mdfs@$CURRENT.snap.bz2
+># snapfn=$snapdir/partial/s2_mdfs@$CURRENT.snap.bz2
 
-# zfs send -i $PREV_SNAP s2_mdfs@$CURRENT | nice bzip2 -7 -> $snapfn
+># zfs send -i $PREV_SNAP s2_mdfs@$CURRENT | nice bzip2 -7 -> $snapfn
 
-# scp $snapfn destination:$snapfn
+># scp $snapfn destination:$snapfn
 
 
 2.6.  Verifying a snapshot stream
