@@ -65,7 +65,7 @@ Again, snapshots in ZFS apply to the entire file system; i.e. they cannot be mad
 
 All snapshots held in a zpool can be listed:
 
-># zfs list -t snapshot
+   # zfs list -t snapshot
 NAME                 USED  AVAIL  REFER  MOUNTPOINT
 s2_mdfs@$DSTAMP       0     -      64.5K  -
 
@@ -73,12 +73,12 @@ s2_mdfs@$DSTAMP       0     -      64.5K  -
 
 To externalize a snapshot into a compressed stream, an action necessary for proper backup maintenance, run:
 
-># zfs send s2_mdfs@$DSTAMP | nice bzip2 -7 -> \
+   # zfs send s2_mdfs@$DSTAMP | nice bzip2 -7 -> \
 
   /local/snapshots/full/s2_mdfs@$DSTAMP.snap.bz2
 
 
-># ls -lFah /local/snapshots/full/s2_mdfs@$DSTAMP.snap.bz2
+   # ls -lFah /local/snapshots/full/s2_mdfs@$DSTAMP.snap.bz2
 -rw-r--r--  1 root  wheel    80k Jun  8 19:42 s2_mdfs@$DSTAMP-snap
 
 As the metadata constitutes all data except for actual user data, the footprint is several orders of magnitude less than the SuperCell data volume.  Still, the space can grow, so it is advisable to compress the streams.  Snappy, bzip2, xz, etc. and the parallel versions of these tools are great things to have in the toolchain.
@@ -89,22 +89,22 @@ It is the advice of the authors to create a periodic (cron) process to automatic
 
 When synchronizing clones of ZFS file systems, instead of serializing full snapshots, the ZFS incremental snapshot feature can leveraged, reducing export, transfer, and import time and resources.  An incremental snapshot stream is made relative to another snapshot.  This stream can then be copied to other machines and imported to facilitate the updating:
 
-># PREV_SNAP=`zfs list -t snapshot | grep s2_mdfs | tail -1 | awk '{print $1}'`
+   # PREV_SNAP=`zfs list -t snapshot | grep s2_mdfs | tail -1 | awk '{print $1}'`
 
-># CURRENT=`date +%Y-%m-%d_%H:%M`
+   # CURRENT=`date +%Y-%m-%d_%H:%M`
 
-># snapfn=$snapdir/partial/s2_mdfs@$CURRENT.snap.bz2
+   # snapfn=$snapdir/partial/s2_mdfs@$CURRENT.snap.bz2
 
-># zfs send -i $PREV_SNAP s2_mdfs@$CURRENT | nice bzip2 -7 -> $snapfn
+   # zfs send -i $PREV_SNAP s2_mdfs@$CURRENT | nice bzip2 -7 -> $snapfn
 
-># scp $snapfn destination:$snapfn
+   # scp $snapfn destination:$snapfn
 
 
 2.6.  Verifying a snapshot stream
 
 The zstreamdump(8) command may be used to verify that a ZFS snapshot stream was properly generated and can be expected to be used to rebuild a file system from backup (in ZFS terminology: “received”).
 
-     # bzcat s2_mdfs@$DSTAMP.snap.bz2 | zstreamdump
+   # bzcat s2_mdfs@$DSTAMP.snap.bz2 | zstreamdump
 
 2.7. Applying snapshots on an MDS clone system
 
@@ -112,19 +112,19 @@ Copy the full snapshot stream  (/local/snapshots/full/s2_mdfs@$DSTAMP.snap.bz2) 
 
 to apply the full snapshot, followed by the incremental.
 
-# zfs-fuse
+   # zfs-fuse
 
-# zpool create s2_clone /dev/disk/by-id/device_name
+   # zpool create s2_clone /dev/disk/by-id/device_name
 
-# zfs set compression=lz4 s2_clone
+   # zfs set compression=lz4 s2_clone
 
-# zfs set atime=off s2_clone
+   # zfs set atime=off s2_clone
 
-# zfs set readonly=on s2_clone
+   # zfs set readonly=on s2_clone
 
-# bzcat s2_mdfs@$DSTAMP.snap.bz2 | zfs recv -F $s2_clone
+   # bzcat s2_mdfs@$DSTAMP.snap.bz2 | zfs recv -F $s2_clone
 
-# bzcat s2_mdfs@$CURRENT.snap.bz2 | zfs recv $s2_clone
+   # bzcat s2_mdfs@$CURRENT.snap.bz2 | zfs recv $s2_clone
 
 Continue generating partial snapshots on the MDS, 3-4 times a day, copy the stream file to the clone system, and “zfs recv” the incremental streams, preferably from a cron job.
 
@@ -132,17 +132,17 @@ Continue generating partial snapshots on the MDS, 3-4 times a day, copy the stre
 
 For disaster recovery, the MDFS zpool needs to be rebuilt and the data imported back in from a recent full snapshot stream:
 
-# slmctl stop                                        # kill SLASH2 slashd
+   # slmctl stop                                        # kill SLASH2 slashd
 
-# zfs-fuse
+   # zfs-fuse
 
-# zpool create s2_mdfs raidz3 /dev/disk/by-id/ata-...
+   # zpool create s2_mdfs raidz3 /dev/disk/by-id/ata-...
 
-# zpool set compression…                             # any FS options
+   # zpool set compression…                             # any FS options
 
-# decompress /local/snapshots/full/s2_mdfs@snaptest0.zsnap | \
+   # decompress /local/snapshots/full/s2_mdfs@snaptest0.zsnap | \
 
-  zfs recv -F s2_mdfs
+    zfs recv -F s2_mdfs
 
 Once this is complete, unmount /s2_mdfs, kill zfs-fuse, and relaunch slashd.
 
@@ -207,9 +207,9 @@ The dumpfid tool included in the SLASH2 distribution traverses the file system a
 
 As an example, one user directory is scanned with three worker threads to exploit parallelism provided by the underlying storage hardware (triple mirrored SSDs):
 
-# dumpfid -t 3 -O /local/reports/${user}_output_files.%n -RF \
+   # dumpfid -t 3 -O /local/reports/${user}_output_files.%n -RF \
 
-  '%g %u %s %Tm<%Y-%m-%dT%H:%M:%S> %m %f'$'\n' /s2_mdfs_mirror/$user
+     '%g %u %s %Tm<%Y-%m-%dT%H:%M:%S> %m %f'$'\n' /s2_mdfs_mirror/$user
 
 4.3.  Log Reporting
 
@@ -261,27 +261,27 @@ When errors are encountered on the underlying hardware comprising zpools, ZFS re
 
     First, obtain a clone of the SLASH2 code base on the local machine you will manage the updates from (i.e. workstation or laptop):
 
-$ git clone https://github.com/pscedu/slash2-stable slash2-stable
+   $ git clone https://github.com/pscedu/slash2-stable slash2-stable
 
-    Next, run git pull after cd’ing to the directory
+       Next, run git pull after cd’ing to the directory
 
-$ cd slash2-stable; git pull
+   $ cd slash2-stable; git pull
 
     New binaries should be available in the work directories on each machine.  The final procedure is to install and restart the respective binaries on each machine:
 
-$ ssh $machine
+   $ ssh $machine
 
-$ cd /path/to/slash2/src
+   $ cd /path/to/slash2/src
 
-$ git pull; make build
+   $ git pull; make build
 
-$ sudo make install
+   $ sudo make install
 
-$ sudo pkill sliod                   # for IOS nodes
+   $ sudo pkill sliod                   # for IOS nodes
 
-$ sudo pkill slashd                  # for MDS nodes
+   $ sudo pkill slashd                  # for MDS nodes
 
-$ sudo umount /supercell             # for clients
+   $ sudo umount /supercell             # for clients
 
 Appendix A (sample of daily log reporting)
 
@@ -292,25 +292,15 @@ Top 15 Writers (GB) to /arc 11/16/2016
   E Username        Group            GB   Replicate?
 
        susan      ms4s84p     3,947.510           No
-
        blood      ms4s84p     2,543.602           No
-
      dsimmel      ms4s84p     1,402.645           No
-
      rbudden        staff        58.594           No
-
      rbudden     pscstaff        54.688           No
-
       ingres        staff        16.965           No
-
      nawendt      at4s84p         5.421           No
-
      sorescu         nscd         0.008           No
-
         root          arc         0.004           No
-
     antonraw      antonbk         0.000           No
-
         root         root         0.000           No
 
 Top 10 Writers (file count) to /arc 11/16/2016
@@ -318,23 +308,14 @@ Top 10 Writers (file count) to /arc 11/16/2016
     Username        Group      Count   Replicate?
 
      dsimmel      ms4s84p        496           No
-
        blood      ms4s84p        383           No
-
        susan      ms4s84p        325           No
-
       ingres        staff         92           No
-
      nawendt      at4s84p         15           No
-
      rbudden        staff         15           No
-
      rbudden     pscstaff         14           No
-
         root         root          1           No
-
     antonraw      antonbk          1           No
-
      sorescu         nscd          1           No
 
 On 11/16/2016 11 users read 288 files totaling 38,118.797 GB
@@ -342,45 +323,27 @@ On 11/16/2016 11 users read 288 files totaling 38,118.797 GB
 Top 10 Readers (GB) from /arc 11/16/2016
 
        susan    22,264.590
-
        blood    10,224.324
-
      dsimmel     5,509.431
-
      rbudden       115.304
-
      hewadew         3.579
-
        dchin         1.553
-
      backups         0.009
-
      sorescu         0.008
-
         root         0.000
-
      afsbkup         0.000
 
 Top 10 Readers (file count) to /arc 11/16/2016
 
      dsimmel        112
-
        blood         81
-
        susan         46
-
      hewadew         26
-
        dchin         10
-
      backups          5
-
         root          2
-
      rbudden          2
-
      sorescu          2
-
      afsbkup          1
 
 Hosts Read and Write (GB) 11/16/2016
@@ -388,21 +351,13 @@ Hosts Read and Write (GB) 11/16/2016
                      Host        Read GB       Write GB
 
                   arclog0          0.000          0.004
-
         br033.pvt.bridges     19,263.616      3,723.372
-
         br034.pvt.bridges     18,797.867      4,230.494
-
                 firehose1          0.203          0.000
-
                 firehose2          0.000         16.965
-
                 firehose3          1.027          0.008
-
                 firehose4          0.205          0.000
-
                 firehose5          0.129          0.000
-
                 firehose7         55.751         58.594
 
 The largest written file for 11/16/2016 was 551 GB by user susan file id 0x0014000000146e43
@@ -418,13 +373,9 @@ SSD capacities over last 5 days
         Host         Date   Size TB/GB  Alloc TB/GB   Free TB/GB      Percent
 
    illusion2   11/13/2016          888          465          423          52%
-
    illusion2   11/14/2016          888          466          422          52%
-
    illusion2   11/15/2016          888          467          421          52%
-
    illusion2   11/16/2016          888          469          419          52%
-
    illusion2   11/17/2016          888          470          418          52%
 
 zfs_list over last 5 days
@@ -432,13 +383,9 @@ zfs_list over last 5 days
         Host         Date      Used GB     Avail GB     Refer GB      Mountpoint
 
    illusion2   11/13/2016          465          409          418 /arc_s2ssd_prod
-
    illusion2   11/14/2016          466          408          418 /arc_s2ssd_prod
-
    illusion2   11/15/2016          467          407          418 /arc_s2ssd_prod
-
    illusion2   11/16/2016          469          406          418 /arc_s2ssd_prod
-
    illusion2   11/17/2016          470          404          418 /arc_s2ssd_prod
 
 zfs_compression info over last 5 days
@@ -446,12 +393,8 @@ zfs_compression info over last 5 days
         Host         Date            Name   Comp Ratio   Compresion        Local
 
    illusion2   11/13/2016  arc_s2ssd_prod          2.8          lz4        local
-
    illusion2   11/14/2016  arc_s2ssd_prod          2.8          lz4        local
-
    illusion2   11/15/2016  arc_s2ssd_prod         2.79          lz4        local
-
    illusion2   11/16/2016  arc_s2ssd_prod         2.79          lz4        local
-
    illusion2   11/17/2016  arc_s2ssd_prod         2.79          lz4        local
 
