@@ -12,6 +12,7 @@
  * [Internals](DocInternals)
 * [Development Blog](//pscedu.github.io/slash2)
 * [FAQ](FAQ)
+* [To Do Wishlist](ToDo)
 * [Contact](Contact)
 
 ***
