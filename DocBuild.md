@@ -17,13 +17,6 @@ in `mk/local.mk` relative to the root of the PFL source tree.
 
 ## Obtaining the Source Code
 
-First obtain the PFL source code then SLASH2:
-
-	$ cd /usr/local/src		# or wherever desired
-	$ git clone https://github.com/pscedu/pfl psc-projects
-	$ cd psc-projects
-	$ make scm-fetch:slash2
-
 There is a separately maintained repository that is only updated when a
 slate of regressions are known to pass, so it lags behind cutting edge
 development but is considered more stable.
