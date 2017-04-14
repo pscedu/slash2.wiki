@@ -69,10 +69,10 @@ There are 5 configuration files that must be in place before you make the softwa
 /usr/local/src/SLASH2/slash2-stable/slash2/mk/local.mk
 
 Deployment specific
-/usr/local/src/SLASH2/slash2-stable/inf/hopper/Makefile
+/usr/local/src/SLASH2/slash2-stable/inf/$DEPLOYMENT/Makefile
 See https://github.com/pscedu/slash2/wiki/DocBuild#version-tracked-site-settings for information on how to create your Makefile.
 
-/usr/local/src/SLASH2/slash2-stable/inf/hopper/hopper.slcfg
-/usr/local/src/SLASH2/slash2-stable/inf/hopper/hopper.dcfg
+/usr/local/src/SLASH2/slash2-stable/inf/$DEPLOYMENT/$DEPLOYMENT.slcfg
+/usr/local/src/SLASH2/slash2-stable/inf/$DEPLOYMENT/$DEPLOYMENT.dcfg
 
 Decide what type of SLASH2 installation you need: MDS - Metadata server (only one per deployment needed), IOS - Input/Output Server or storage back end (at least one per locality), and CLI - client (at least one per locality).
