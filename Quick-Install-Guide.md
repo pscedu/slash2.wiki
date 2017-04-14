@@ -1,6 +1,6 @@
 ## Obtaining the software: ## 
 
-### Notes about the SLASH2 Source### 
+### Notes about the SLASH2 Source ### 
 * There are no binary packages for SLASH2.  You must compile from source.
 * These quick instructions assume that you are using Linux. FreeBSD has worked for prior versions. Be sure to install gmake and proceed with much patience.
 * In the event of IO server reconfiguration, do not remove the source after installation.
