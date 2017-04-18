@@ -63,16 +63,36 @@ Verify that fuse is being used. You should see a line for "lib-fuse"
 
 ## Planning Your Configuration files: ##
 
-There are 5 configuration files that must be in place before you make the software.
+### Establishing Your Deployment ###
 
-/usr/local/src/SLASH2/slash2-stable/mk/local.mk
-/usr/local/src/SLASH2/slash2-stable/slash2/mk/local.mk
+As you configure SLASH2, prior to compiling the code, you must decide:
+1. The hostname of your Meta Data Server (MDS)
+2. The hostname of your IO Servers (ION)
+3. A code name of the localities where the IO Servers and clients (CLI).
+4. A code name for the trust-relationship entailing all of the localities involved known as a $DEPLOYMENT
 
-Deployment specific
-/usr/local/src/SLASH2/slash2-stable/inf/$DEPLOYMENT/Makefile
+There are 5 configuration files that must be in place before you build the software with make.
+1. /usr/local/src/SLASH2/slash2-stable/mk/local.mk
+1. /usr/local/src/SLASH2/slash2-stable/slash2/mk/local.mk
+1. /usr/local/src/SLASH2/slash2-stable/inf/$DEPLOYMENT/Makefile
 See https://github.com/pscedu/slash2/wiki/DocBuild#version-tracked-site-settings for information on how to create your Makefile.
+1. /usr/local/src/SLASH2/slash2-stable/inf/$DEPLOYMENT/$DEPLOYMENT.slcfg
+1. /usr/local/src/SLASH2/slash2-stable/inf/$DEPLOYMENT/$DEPLOYMENT.dcfg
 
-/usr/local/src/SLASH2/slash2-stable/inf/$DEPLOYMENT/$DEPLOYMENT.slcfg
-/usr/local/src/SLASH2/slash2-stable/inf/$DEPLOYMENT/$DEPLOYMENT.dcfg
+Note: The action of establishing yet another ION and/or CLI may cause you to need to change these files locally and on the MDS. Do not delete the source as you may have to return and rebuild the software because these configuration files have changed.
 
-Decide what type of SLASH2 installation you need: MDS - Metadata server (only one per deployment needed), IOS - Input/Output Server or storage back end (at least one per locality), and CLI - client (at least one per locality).
+### Choose the binary installation path ###
+The install directory is configurable, however, if this is not done, the software will be installed inside /usr/local/
+
+Edit /usr/local/src/SLASH2/slash2-stable/mk/local.mk
+`INST_BASE=/usr/local/slash`
+
+### Type of SLASH2 Installation ###
+Decide what type of SLASH2 installation you need: 
+* MDS - Metadata server
+* ION - Input/Output Server or storage back end
+* CLI - client
+
+Then edit the file with the type in all lower case
+/usr/local/src/SLASH2/slash2-stable/slash2/mk/local.mk
+`SLASH_MODULES= ion`
