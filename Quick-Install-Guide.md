@@ -85,6 +85,7 @@ Note: The action of establishing yet another ION and/or CLI may cause you to nee
 The install directory is configurable, however, if this is not done, the software will be installed inside /usr/local/
 
 Edit /usr/local/src/SLASH2/slash2-stable/mk/local.mk
+
 `INST_BASE=/usr/local/slash`
 
 ### Type of SLASH2 Installation ###
@@ -95,4 +96,5 @@ Decide what type of SLASH2 installation you need:
 
 Then edit the file with the type in all lower case
 /usr/local/src/SLASH2/slash2-stable/slash2/mk/local.mk
+
 `SLASH_MODULES= ion`
