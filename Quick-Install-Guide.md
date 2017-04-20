@@ -35,8 +35,8 @@ SLASH2 has been known to build on Ubuntu LTS 16.04 and Red Hat / Centos Enterpri
 * libacl
 * libaio
 * libaio-devel
-* libcrypt
-* libcrypt-devel
+* libgcrypt
+* libgcrypt-devel
 * ncurses
 * ncurses-devel
 * openssl
@@ -49,14 +49,14 @@ SLASH2 has been known to build on Ubuntu LTS 16.04 and Red Hat / Centos Enterpri
 
 #### Red Hat / Centos #### 
 
-````yum install automake byacc flex fuse fuse-devel fuse-libs gcc libacl libaio libaio-devel libcrypt libcrypt-devel ncurses ncurses-devel openssl openssl-devel protobuf scons scons-devel sqlite sqlite-devel````
+````yum install automake byacc flex fuse fuse-devel fuse-libs gcc libacl libaio libaio-devel libgcrypt libgcrypt-devel ncurses ncurses-devel openssl openssl-devel protobuf scons scons-devel sqlite sqlite-devel````
 
 #### Ubuntu #####
 
-````apt-get install automake byacc flex fuse fuse-devel fuse-libs gcc libacl libaio libaio-devel libcrypt libcrypt-devel ncurses ncurses-devel openssl openssl-devel protobuf scons scons-devel sqlite sqlite-devel````
+````apt-get install automake byacc flex fuse fuse-devel fuse-libs gcc libacl libaio libaio-devel libgcrypt libgcrypt-devel ncurses ncurses-devel openssl openssl-devel protobuf scons scons-devel sqlite sqlite-devel````
 
 ### Note about scons and scons-devel: ###
-* Centos users will need to add EPEL Testing first.
+* Centos users will need to add EPEL Testing first. [Use the directions from the Fedora Project to add EPEL Testing to your yum repostiories](https://fedoraproject.org/wiki/EPEL/testing)
 * RHEL users do not need any other repositories.
 * Ubuntu users do not need any other repositories.
 
