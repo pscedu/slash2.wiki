@@ -75,7 +75,6 @@ There are 5 configuration files that must be in place before you build the softw
 1. /usr/local/src/SLASH2/slash2-stable/mk/local.mk
 1. /usr/local/src/SLASH2/slash2-stable/slash2/mk/local.mk
 1. /usr/local/src/SLASH2/slash2-stable/inf/$DEPLOYMENT/Makefile
-See https://github.com/pscedu/slash2/wiki/DocBuild#version-tracked-site-settings for information on how to create your Makefile.
 1. /usr/local/src/SLASH2/slash2-stable/inf/$DEPLOYMENT/$DEPLOYMENT.slcfg
 1. /usr/local/src/SLASH2/slash2-stable/inf/$DEPLOYMENT/$DEPLOYMENT.dcfg
 
@@ -98,3 +97,8 @@ Then edit the file with the type in all lower case
 /usr/local/src/SLASH2/slash2-stable/slash2/mk/local.mk
 
 `SLASH_MODULES= ion`
+
+### Deployment Specific Makefile ###
+Create the directory of $SRC/inf/$DEPLOYMENT
+/usr/local/src/SLASH2/slash2-stable/inf/$DEPLOYMENT/Makefile
+See https://github.com/pscedu/slash2/wiki/DocBuild#version-tracked-site-settings for information on how to create your Makefile.
