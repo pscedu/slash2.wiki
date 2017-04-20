@@ -76,7 +76,7 @@ Verify that fuse is being used. You should see a line for "lib-fuse"
 As you configure SLASH2, prior to compiling the code, you must decide:
 1. The hostname of your Meta Data Server (MDS)
 2. The hostname of your IO Servers (ION)
-3. A code name of the localities where the IO Servers and clients (CLI).
+3. A code name of the localities where the IO Servers and clients (CLI) reside.
 4. A code name for the trust-relationship entailing all of the localities involved known as a $DEPLOYMENT
 
 There are 5 configuration files that must be in place before you build the software with make.
@@ -93,20 +93,27 @@ The install directory is configurable, however, if this is not done, the softwar
 
 Edit /usr/local/src/SLASH2/slash2-stable/mk/local.mk
 
-`INST_BASE=/usr/local/slash`
+`INST_BASE=/usr/local/slash2`
 
 ### Type of SLASH2 Installation ###
 Decide what type of SLASH2 installation you need: 
-* MDS - Metadata server
-* ION - Input/Output Server or storage back end
-* CLI - client
+* mds - Metadata server
+* ion - Input/Output Server or storage back end
+* cli - client
 
 Then edit the file with the type in all lower case
 /usr/local/src/SLASH2/slash2-stable/slash2/mk/local.mk
 
 `SLASH_MODULES= ion`
 
-### Deployment Specific Makefile ###
+#### Infrastructure Directory / Deployment specific configuration files ###
+
+You must manually create the infrastructure directory $SRC/inf and then a sub directory with your deployment name.
+````
+mkdir /usr/local/src/SLASH2/slash2-stable/inf/
+mkdir /usr/local/src/SLASH2/slash2-stable/inf/$DEPLOYMENT````
+
+##### Deployment Specific Makefile #####
 Create the directory of $SRC/inf/$DEPLOYMENT
 
 ````cd /usr/local/src/SLASH2/slash2-stable/inf/$DEPLOYMENT/Makefile````
@@ -126,3 +133,7 @@ https://github.com/pscedu/slash2/wiki/DocConfig#configuring-a-slash2-deployment
 ### SLASH2 client configuration file ### 
 
 /usr/local/src/SLASH2/slash2-stable/inf/$DEPLOYMENT/$DEPLOYMENT.dcfg
+
+## Read to build the software
+
+`make build`
