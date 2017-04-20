@@ -46,6 +46,14 @@ SLASH2 has been known to build on Ubuntu LTS 16.04 and Red Hat / Centos Enterpri
 * sqlite
 * sqlite-devel
 
+#### Red Hat / Centos #### 
+
+````yum install byacc flex fuse fuse-devel fuse-libs gcc libacl libaio libaio-devel libcrypt libcrypt-devel ncurses ncurses-devel openssl openssl-devel protobuf scons scons-devel sqlite sqlite-devel````
+
+#### Ubuntu #####
+
+````apt-get install byacc flex fuse fuse-devel fuse-libs gcc libacl libaio libaio-devel libcrypt libcrypt-devel ncurses ncurses-devel openssl openssl-devel protobuf scons scons-devel sqlite sqlite-devel````
+
 ### Note about scons and scons-devel: ###
 * Centos users will need to add EPEL Testing first.
 * RHEL users do not need any other repositories.
@@ -100,5 +108,21 @@ Then edit the file with the type in all lower case
 
 ### Deployment Specific Makefile ###
 Create the directory of $SRC/inf/$DEPLOYMENT
-/usr/local/src/SLASH2/slash2-stable/inf/$DEPLOYMENT/Makefile
-See https://github.com/pscedu/slash2/wiki/DocBuild#version-tracked-site-settings for information on how to create your Makefile.
+
+````cd /usr/local/src/SLASH2/slash2-stable/inf/$DEPLOYMENT/Makefile````
+
+See https://github.com/pscedu/slash2/wiki/DocBuild#version-tracked-site-settings for information on how to create your Makefile. You may copy and paste this text exactly for the basic makefile.
+
+### SLASH2 configuration file .slcfg ###
+
+You will need to create a $DEPLOYMENT.slcfg file that is specific to your installation.
+
+
+````vi /usr/local/src/SLASH2/slash2-stable/inf/$DEPLOYMENT/$DEPLOYMENT.slcfg````
+
+https://github.com/pscedu/slash2/wiki/DocConfig#configuring-a-slash2-deployment
+
+
+### SLASH2 client configuration file ### 
+
+/usr/local/src/SLASH2/slash2-stable/inf/$DEPLOYMENT/$DEPLOYMENT.dcfg
