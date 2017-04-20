@@ -94,7 +94,7 @@ The install directory is configurable, however, if this is not done, the softwar
 
 Edit /usr/local/src/SLASH2/slash2-stable/mk/local.mk
 
-`INST_BASE=/usr/local/slash2`
+````INST_BASE=/usr/local/slash2````
 
 ### Type of SLASH2 Installation ###
 Decide what type of SLASH2 installation you need: 
@@ -105,7 +105,7 @@ Decide what type of SLASH2 installation you need:
 Then edit the file with the type in all lower case
 /usr/local/src/SLASH2/slash2-stable/slash2/mk/local.mk
 
-`SLASH_MODULES= ion`
+````SLASH_MODULES= ion````
 
 #### Infrastructure Directory / Deployment specific configuration files ###
 
@@ -118,10 +118,11 @@ mkdir /usr/local/src/SLASH2/slash2-stable/inf/$DEPLOYMENT
 ##### Deployment Specific Makefile #####
 Create the directory of $SRC/inf/$DEPLOYMENT
 
-`
+````
 mkdir /usr/local/src/SLASH2/slash2-stable/inf/
+
 mkdir /usr/local/src/SLASH2/slash2-stable/inf/$DEPLOYMENT/
-`
+````
 
 See https://github.com/pscedu/slash2/wiki/DocBuild#version-tracked-site-settings for information on how to create your Makefile. You may copy and paste this text exactly for the basic makefile.
 
@@ -141,8 +142,8 @@ https://github.com/pscedu/slash2/wiki/DocConfig#configuring-a-slash2-deployment
 
 ## Read to build the software ###
 
-`
+````
 cd /usr/local/src/SLASH2/slash2-stable
 
 make build
-`
+````
