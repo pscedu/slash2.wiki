@@ -155,3 +155,17 @@ cd /usr/local/src/SLASH2/slash2-stable
 
 make build
 ````
+## Setup key ##
+
+1. make the var directory
+1. copy the key
+1. keep it secret with permissions
+
+## save the deployment name as a profile ##
+
+edit the local file to specify the deployment name as a profile.
+
+### Starting for the first time ###
+1. MDS
+1. Client
+1. IOS
