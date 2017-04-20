@@ -25,6 +25,7 @@ Otherwise click the green "clone or download" button and select the zip download
 SLASH2 has been known to build on Ubuntu LTS 16.04 and Red Hat / Centos Enterprise Linux 7. Please submit an issue in the project if you notice any other dependencies in your distribution.
 
 ### Known Packages after Enterprise Linux 7 basic server installation ### 
+* automake
 * byacc
 * flex
 * fuse
@@ -48,11 +49,11 @@ SLASH2 has been known to build on Ubuntu LTS 16.04 and Red Hat / Centos Enterpri
 
 #### Red Hat / Centos #### 
 
-````yum install byacc flex fuse fuse-devel fuse-libs gcc libacl libaio libaio-devel libcrypt libcrypt-devel ncurses ncurses-devel openssl openssl-devel protobuf scons scons-devel sqlite sqlite-devel````
+````yum install automake byacc flex fuse fuse-devel fuse-libs gcc libacl libaio libaio-devel libcrypt libcrypt-devel ncurses ncurses-devel openssl openssl-devel protobuf scons scons-devel sqlite sqlite-devel````
 
 #### Ubuntu #####
 
-````apt-get install byacc flex fuse fuse-devel fuse-libs gcc libacl libaio libaio-devel libcrypt libcrypt-devel ncurses ncurses-devel openssl openssl-devel protobuf scons scons-devel sqlite sqlite-devel````
+````apt-get install automake byacc flex fuse fuse-devel fuse-libs gcc libacl libaio libaio-devel libcrypt libcrypt-devel ncurses ncurses-devel openssl openssl-devel protobuf scons scons-devel sqlite sqlite-devel````
 
 ### Note about scons and scons-devel: ###
 * Centos users will need to add EPEL Testing first.
