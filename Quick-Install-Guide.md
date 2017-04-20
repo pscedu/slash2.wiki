@@ -161,11 +161,12 @@ make build
 1. copy the key
 1. keep it secret with permissions
 
-## save the deployment name as a profile ##
-
-edit the local file to specify the deployment name as a profile.
 
 ### Starting for the first time ###
 1. MDS
 1. Client
 1. IOS
+
+save the deployment name as a profile (IOS Only)
+
+edit the local file to specify the deployment name as a profile.
