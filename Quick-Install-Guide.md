@@ -112,6 +112,7 @@ Then edit the file with the type in all lower case
 You must manually create the infrastructure directory $SRC/inf and then a sub directory with your deployment name.
 `
 mkdir /usr/local/src/SLASH2/slash2-stable/inf/
+
 mkdir /usr/local/src/SLASH2/slash2-stable/inf/$DEPLOYMENT
 `
 
@@ -119,9 +120,11 @@ mkdir /usr/local/src/SLASH2/slash2-stable/inf/$DEPLOYMENT
 Create the directory of $SRC/inf/$DEPLOYMENT
 
 ````
+
 mkdir /usr/local/src/SLASH2/slash2-stable/inf/
 
 mkdir /usr/local/src/SLASH2/slash2-stable/inf/$DEPLOYMENT/
+
 ````
 
 See https://github.com/pscedu/slash2/wiki/DocBuild#version-tracked-site-settings for information on how to create your Makefile. You may copy and paste this text exactly for the basic makefile.
