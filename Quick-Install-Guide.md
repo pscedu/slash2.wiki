@@ -109,14 +109,18 @@ Then edit the file with the type in all lower case
 #### Infrastructure Directory / Deployment specific configuration files ###
 
 You must manually create the infrastructure directory $SRC/inf and then a sub directory with your deployment name.
-````
+`
 mkdir /usr/local/src/SLASH2/slash2-stable/inf/
-mkdir /usr/local/src/SLASH2/slash2-stable/inf/$DEPLOYMENT````
+mkdir /usr/local/src/SLASH2/slash2-stable/inf/$DEPLOYMENT
+`
 
 ##### Deployment Specific Makefile #####
 Create the directory of $SRC/inf/$DEPLOYMENT
 
-````cd /usr/local/src/SLASH2/slash2-stable/inf/$DEPLOYMENT/Makefile````
+`
+mkdir /usr/local/src/SLASH2/slash2-stable/inf/
+mkdir /usr/local/src/SLASH2/slash2-stable/inf/$DEPLOYMENT/
+`
 
 See https://github.com/pscedu/slash2/wiki/DocBuild#version-tracked-site-settings for information on how to create your Makefile. You may copy and paste this text exactly for the basic makefile.
 
@@ -125,7 +129,7 @@ See https://github.com/pscedu/slash2/wiki/DocBuild#version-tracked-site-settings
 You will need to create a $DEPLOYMENT.slcfg file that is specific to your installation.
 
 
-````vi /usr/local/src/SLASH2/slash2-stable/inf/$DEPLOYMENT/$DEPLOYMENT.slcfg````
+`vi /usr/local/src/SLASH2/slash2-stable/inf/$DEPLOYMENT/$DEPLOYMENT.slcfg`
 
 https://github.com/pscedu/slash2/wiki/DocConfig#configuring-a-slash2-deployment
 
@@ -134,6 +138,9 @@ https://github.com/pscedu/slash2/wiki/DocConfig#configuring-a-slash2-deployment
 
 /usr/local/src/SLASH2/slash2-stable/inf/$DEPLOYMENT/$DEPLOYMENT.dcfg
 
-## Read to build the software
+## Read to build the software ###
 
-`make build`
+`
+cd /usr/local/src/SLASH2/slash2-stable
+make build
+`
