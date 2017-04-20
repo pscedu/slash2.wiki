@@ -33,6 +33,7 @@ SLASH2 has been known to build on Ubuntu LTS 16.04 and Red Hat / Centos Enterpri
 * fuse-libs
 * gcc
 * libacl
+* libacl-devel
 * libaio
 * libaio-devel
 * libgcrypt
