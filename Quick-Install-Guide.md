@@ -50,16 +50,20 @@ SLASH2 has been known to build on Ubuntu LTS 16.04 and Red Hat / Centos Enterpri
 
 #### Red Hat / Centos #### 
 
-````yum install automake byacc flex fuse fuse-devel fuse-libs gcc libacl libaio libaio-devel libgcrypt libgcrypt-devel ncurses ncurses-devel openssl openssl-devel protobuf scons scons-devel sqlite sqlite-devel````
+````yum install automake byacc flex fuse fuse-devel fuse-libs gcc libacl libacl-devel libaio libaio-devel libgcrypt libgcrypt-devel ncurses ncurses-devel openssl openssl-devel protobuf scons scons sqlite sqlite-devel````
 
 #### Ubuntu #####
 
-````apt-get install automake byacc flex fuse fuse-devel fuse-libs gcc libacl libaio libaio-devel libgcrypt libgcrypt-devel ncurses ncurses-devel openssl openssl-devel protobuf scons scons-devel sqlite sqlite-devel````
+````apt-get install automake byacc flex fuse fuse-devel fuse-libs gcc libacl libaio libaio-devel libgcrypt libgcrypt-devel ncurses ncurses-devel openssl openssl-devel protobuf scons scons sqlite sqlite-devel````
 
-### Note about scons and scons-devel: ###
+### Note about dependencies: ###
 * Centos users will need to add EPEL Testing first. [Use the directions from the Fedora Project to add EPEL Testing to your yum repostiories](https://fedoraproject.org/wiki/EPEL/testing)
 * RHEL users do not need any other repositories.
 * Ubuntu users do not need any other repositories.
+* If you install or update any of these dependencies, you must remove the host-specific pickle file before a new "make build"
+`$ rm mk/gen-localdefs-${hostname}-pickle.mk`
+
+Visit [the reconfiguration page](https://github.com/pscedu/slash2/wiki/DocBuild#system-reconfiguration) for more information on the pickle file.
 
 ## Use Fuse ##
 
@@ -140,7 +144,7 @@ You will need to create a $DEPLOYMENT.slcfg file that is specific to your instal
 https://github.com/pscedu/slash2/wiki/DocConfig#configuring-a-slash2-deployment
 
 
-### SLASH2 client configuration file ### 
+### SLASH2 daemon configuration file ### 
 
 /usr/local/src/SLASH2/slash2-stable/inf/$DEPLOYMENT/$DEPLOYMENT.dcfg
 
