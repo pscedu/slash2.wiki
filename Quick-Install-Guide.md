@@ -142,5 +142,6 @@ https://github.com/pscedu/slash2/wiki/DocConfig#configuring-a-slash2-deployment
 
 `
 cd /usr/local/src/SLASH2/slash2-stable
+
 make build
 `
