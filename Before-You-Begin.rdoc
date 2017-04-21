@@ -1,4 +1,4 @@
-== Is SLASH2 for us? ==
+== Is SLASH2 for us?==
 
 SLASH2 is a wide area file system. While not exclusive to research, SLASH2 useful to connecting collaborators across town as well as crossing state lines.
 
@@ -12,7 +12,7 @@ If you have ...
 
 == Provisioning ==
 
-=== Networking Considerations ===
+=== Networking Considerations
 
 * All CLI must be able to reach their assigned MDS.
 * All ION must be able to reach their assigned MDS.
