@@ -1,4 +1,4 @@
-== Is SLASH2 for us?==
+== Is SLASH2 for us?
 
 SLASH2 is a wide area file system. While not exclusive to research, SLASH2 useful to connecting collaborators across town as well as crossing state lines.
 
@@ -10,7 +10,7 @@ If you have ...
 
 ... Then you have the makings of a good use-case.
 
-== Provisioning ==
+== Provisioning
 
 === Networking Considerations
 
@@ -21,7 +21,7 @@ If you have ...
 * Each ION shall declare in the daemon configuration its own network interface type.
 * CLI must have at least one ION within the same LAN/VLAN. Each CLI should be configured to communicate with the closest ION.
 
-=== System Considerations ===
+=== System Considerations
 
 * All CLI/ION/MDS should be a modern Linux distribution. The distribution version and type may be heterogeneous.
 * ION shall be installed with a native file system which supports large storage. ZFS, GPFS, Lustre, Gluster, or XFS are fine to use. While more storage is always better, modest sites can start with a few terabytes allocated to storage.
