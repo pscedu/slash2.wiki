@@ -1,5 +1,7 @@
 Example inf/$DEPLOYMENT/$DEPLOYMENT.dcfg
+
 {{{{{
+
 # list clients by hostname. Here a series of clients (client1 through client6) are also named.
 examplecom_clients="
      foo.example.com
@@ -38,4 +40,5 @@ set -- $(cat <<EOF
     $(mksliods ionhostname.example.net 1 'tcp4(ens3f0)' /var/run/\\\\x25h-sliod%d.sock srcdir=/usr/local/src/slash2-stable)
 EOF
 )
+
 }}}}}
