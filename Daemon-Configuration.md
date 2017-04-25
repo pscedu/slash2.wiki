@@ -1,7 +1,8 @@
 Example inf/$DEPLOYMENT/$DEPLOYMENT.dcfg
 
 
-``    # list clients by hostname. Here a series of clients (client1 through client6) are also named.
+``
+    # list clients by hostname. Here a series of clients (client1 through client6) are also named.
 
     examplecom_clients="
      foo.example.com
