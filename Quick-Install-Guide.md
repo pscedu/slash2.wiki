@@ -57,7 +57,7 @@ SLASH2 has been known to build on Ubuntu LTS 16.04 and Red Hat / Centos Enterpri
 ````apt-get install automake byacc flex fuse fuse-devel fuse-libs gcc libacl libaio libaio-devel libgcrypt libgcrypt-devel ncurses ncurses-devel openssl openssl-devel protobuf scons scons-devel sqlite sqlite-devel````
 
 ### Note about dependencies: ###
-* Centos users will need to add EPEL Testing first. [Use the directions from the Fedora Project to add EPEL Testing to your yum repostiories](https://fedoraproject.org/wiki/EPEL/testing)
+* Centos users will need to add EPEL Testing first. [Use the directions from the Fedora Project to add EPEL Testing to your yum repositories](https://fedoraproject.org/wiki/EPEL/testing)
 * RHEL users do not need any other repositories.
 * Ubuntu users do not need any other repositories.
 * If you install or update any of these dependencies, you must remove the host-specific pickle file before a new "make build"
@@ -94,7 +94,7 @@ There are 5 configuration files that must be in place before you build the softw
 
 Note: The action of establishing yet another ION and/or CLI may cause you to need to change these files locally and on the MDS. Do not delete the source as you may have to return and rebuild the software because these configuration files have changed.
 
-### Choose the binary installation path and Declare fuse path###
+### Choose the binary installation path and Declare fuse path ###
 The install directory is configurable and the path of '/usr/local/slash2' is recommended. However, if this is not done, the software will be installed inside /usr/local/ 
 
 Also, you must declare the path where the "fuse.pc" file is located. The "locate fuse.pc" command might help you find it. Since RHEL/Centos 7 the location is "/usr/lib64/pkgconfig/fuse.pc" we use that in the example below.
