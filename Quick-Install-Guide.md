@@ -94,12 +94,18 @@ There are 5 configuration files that must be in place before you build the softw
 
 Note: The action of establishing yet another ION and/or CLI may cause you to need to change these files locally and on the MDS. Do not delete the source as you may have to return and rebuild the software because these configuration files have changed.
 
-### Choose the binary installation path ###
-The install directory is configurable, however, if this is not done, the software will be installed inside /usr/local/
+### Choose the binary installation path and Declare fuse path###
+The install directory is configurable and the path of '/usr/local/slash2' is recommended. However, if this is not done, the software will be installed inside /usr/local/ 
+
+Also, you must declare the path where the "fuse.pc" file is located. The "locate fuse.pc" command might help you find it. Since RHEL/Centos 7 the location is "/usr/lib64/pkgconfig/fuse.pc" we use that in the example below.
+
 
 Edit /usr/local/src/SLASH2/slash2-stable/mk/local.mk
 
-````INST_BASE=/usr/local/slash2````
+````
+INST_BASE=/usr/local/slash2
+PKG_CONFIG_PATH=/usr/lib64/pkgconfig/
+````
 
 ### Type of SLASH2 Installation ###
 Decide what type of SLASH2 installation you need: 
