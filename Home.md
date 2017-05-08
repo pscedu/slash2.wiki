@@ -2,7 +2,7 @@
 
 ## Overview
 
-SLASH2 is an open source wide area network (WAN)-friendly distributed file
+SLASH2 is an open source (GPL v2+) wide area network (WAN)-friendly distributed file
 system featuring data multi-residency, system-managed
 data transfer, inline checksum verification, and much more.
 
