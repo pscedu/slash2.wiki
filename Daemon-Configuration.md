@@ -10,7 +10,7 @@ Example inf/$DEPLOYMENT/$DEPLOYMENT.dcfg
      bar.example.com
      client%02d:1-6.example.com
     "
-    # more clients from an additional site examplenet
+    # more clients from an additional site example dot net
     examplenet_clients="
      baz.example.net
      waldo.example.net
@@ -35,11 +35,11 @@ Example inf/$DEPLOYMENT/$DEPLOYMENT.dcfg
     set -- $(cat <<EOF
     $(mkclients $example_cli_opts $example_clients)
 
-    # Is this needed? What does it do?
-    mdshostname.example.com%slashd%bounce
-
+    $(mksliods ionhostname2.example.com 8 'sdp5(ib0:%d)' /var/run/\\\\x25h-sliod%d.sock srcdir=/opt/packages/slash2/ion/p%share%bounce)
     $(mksliods ionhostname.example.com 1 'tcp4(ens3f0)' /var/run/\\\\x25h-sliod%d.sock srcdir=/usr/local/src/slash2-stable)
     $(mksliods ionhostname.example.net 1 'tcp4(ens3f0)' /var/run/\\\\x25h-sliod%d.sock srcdir=/usr/local/src/slash2-stable)
+
+
     EOF
     )
 
