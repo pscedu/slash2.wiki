@@ -3,7 +3,7 @@
 # SLASH2
 * [News](News)
 * Documentation
-  * [Quick Start](QuickStartGuide)
+  * [Quick Start](QuickStart)
   * [Installation](DocBuild)
   * [Configuration](DocConfig)
   * [Deployment](DocDeploy)
