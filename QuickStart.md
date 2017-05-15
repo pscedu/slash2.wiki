@@ -1,4 +1,4 @@
-== Quick Start
+== Quick Start ==
 
 * [Before you Begin](Before-You-Begin)
 * [Quick Deployment Overview](QuickDeploymentGuide)
