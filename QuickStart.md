@@ -1,4 +1,4 @@
 * [Before you Begin](Before-You-Begin)
-* [Deployment Overview](QuickDeploymentGuide)
-* [Install Guide](Quick-Install-Guide)
+* [Quick Deployment Overview](QuickDeploymentGuide)
+* [Quick Install Guide](Quick-Install-Guide)
 * [Configuration Guide](DocConfig)
