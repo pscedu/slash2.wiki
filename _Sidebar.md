@@ -3,13 +3,16 @@
 # SLASH2
 * [News](News)
 * Documentation
-  * [Papers](DocPapers)
+  * [Deployment Guide](QuickStartGuide)
+  * [Quick Install Guide](QuickInstallGuide)
+  * [Quick Configuration Guide](QuickConfigGuide)
   * [Installation](DocBuild)
   * [Configuration](DocConfig)
   * [Deployment](DocDeploy)
   * [Administration](DocAdmin)
   * [Troubleshooting](DocTroubleshooting)
   * [Internals](DocInternals)
+  * [Papers](DocPapers)
 * [Development Blog](//pscedu.github.io/slash2)
 * [FAQ](FAQ)
 * [To Do Wishlist](ToDo)
