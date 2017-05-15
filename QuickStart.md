@@ -1,4 +1,4 @@
-* [Before you Begin](Before You Begin)
+* [Before you Begin](BeforeYouBegin)
 * [Overview](QuickDeploymentGuide)
 * [Install Guide]
 * [Configuration Guide] 
