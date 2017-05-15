@@ -3,7 +3,7 @@
 # SLASH2
 * [News](News)
 * Documentation
- * [Papers](DocPapers)
+  * [Papers](DocPapers)
  * [Installation](DocBuild)
  * [Configuration](DocConfig)
  * [Deployment](DocDeploy)
