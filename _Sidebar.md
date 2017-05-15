@@ -10,6 +10,7 @@
   * [Administration](DocAdmin)
   * [Troubleshooting](DocTroubleshooting)
   * [Internals](DocInternals)
+  * [Performance Testing](DocPerf)
   * [Papers](DocPapers)
 * [Development Blog](//pscedu.github.io/slash2)
 * [FAQ](FAQ)
