@@ -185,7 +185,7 @@ PROF=$DEPLOYMENT
 1. Make the slash2 filesystem
 https://github.com/pscedu/slash2/wiki/DocConfig#io-server-setup
 
-1. Start the sliod
+1. Start the sliod. Use 0 if you have only one share to export.
 ````
 sliod.sh 0 -P $DEPLOYMENT
 ````
