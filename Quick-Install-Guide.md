@@ -170,7 +170,7 @@ export PATH=$PATH:/usr/local/slash2
 1. copy the key
 ````cp authbuf.key /usr/local/slash2/$DEPLOYMENT.s2/var````
 1. keep it secret with permissions
-````chmod 400 /usr/local/slash2/$DEPLOYMENT/authbuf.key````
+````chmod 400 /usr/local/slash2/$DEPLOYMENT.s2/authbuf.key````
 
 ### Starting for the first time ###
 1. MDS
