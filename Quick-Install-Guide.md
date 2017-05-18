@@ -176,6 +176,8 @@ export PATH=$PATH:/usr/local/slash2
 1. MDS
 1. Client
 1. IOS
+Edit the profile file: /usr/local/slash2/pfl_daemon.cfg/local
+````PROF=$DEPLOYMENT````
 
 save the deployment name as a profile (IOS Only)
 
