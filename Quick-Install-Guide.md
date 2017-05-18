@@ -161,7 +161,7 @@ cd /usr/local/src/SLASH2/slash2-stable
 
 make build
 make install
-export PATH=PATH:/usr/local/slash2
+export PATH=$PATH:/usr/local/slash2
 ````
 ## Setup key ##
 
