@@ -154,12 +154,14 @@ https://github.com/pscedu/slash2/wiki/DocConfig#configuring-a-slash2-deployment
 
 /usr/local/src/SLASH2/slash2-stable/inf/$DEPLOYMENT/$DEPLOYMENT.dcfg
 
-## Read to build the software ###
+## Ready to build the software ###
 
 ````
 cd /usr/local/src/SLASH2/slash2-stable
 
 make build
+make install
+export PATH=PATH:/usr/local/slash2
 ````
 ## Setup key ##
 
