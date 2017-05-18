@@ -161,8 +161,10 @@ cd /usr/local/src/SLASH2/slash2-stable
 
 make build
 make install
-export PATH=$PATH:/usr/local/slash2
+export PATH=$PATH:/usr/local/slash2/sbin
 ````
+You may want to add /usr/local/slash2/sbin to your PATH to /root/.profile 
+See  for more information on .profile
 ## Setup key ##
 
 1. make the var directory
@@ -173,12 +175,18 @@ export PATH=$PATH:/usr/local/slash2
 ````chmod 400 /usr/local/slash2/$DEPLOYMENT.s2/authbuf.key````
 
 ### Starting for the first time ###
-1. MDS
-1. Client
-1. IOS
-Edit the profile file: /usr/local/slash2/pfl_daemon.cfg/local
-````PROF=$DEPLOYMENT````
+* MDS
+* Client
+* IOS
+1. Edit the profile file: /usr/local/slash2/pfl_daemon.cfg/local
 
-save the deployment name as a profile (IOS Only)
+````
+PROF=$DEPLOYMENT
+````
+1. Make the slash2 filesystem
+https://github.com/pscedu/slash2/wiki/DocConfig#io-server-setup
 
-edit the local file to specify the deployment name as a profile.
+1. Start the sliod
+````
+sliod.sh 0 -P $DEPLOYMENT
+````
