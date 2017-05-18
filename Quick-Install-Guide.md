@@ -166,7 +166,9 @@ export PATH=PATH:/usr/local/slash2
 ## Setup key ##
 
 1. make the var directory
+````mk /usr/local/slash2/$DEPLOYMENT.s2/var````
 1. copy the key
+
 1. keep it secret with permissions
 
 
