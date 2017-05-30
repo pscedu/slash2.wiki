@@ -166,9 +166,7 @@ export PATH=$PATH:/usr/local/slash2/sbin
 You may want to add /usr/local/slash2/sbin to your PATH to /root/.profile 
 See  for more information on .profile
 ## Setup key ##
-1. Each deployment shares a secret key for authentication called "authbuf.key". 
-Here is an example sanitized  authbuf.key file:
-````example coming soon````
+1. Each deployment shares a secret key for authentication called "authbuf.key" and it is installed, only to the MDS at first. You must hand copy the file to each client and IOS. SCP is recommended for the encrypted sharing of this file.
 1. make the var directory
 ````mk /usr/local/slash2/$DEPLOYMENT.s2/var````
 1. copy the key
