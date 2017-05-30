@@ -166,7 +166,9 @@ export PATH=$PATH:/usr/local/slash2/sbin
 You may want to add /usr/local/slash2/sbin to your PATH to /root/.profile 
 See  for more information on .profile
 ## Setup key ##
-
+1. Each deployment shares a secret key for authentication called "authbuf.key". 
+Here is an example sanitized  authbuf.key file:
+````example coming soon````
 1. make the var directory
 ````mk /usr/local/slash2/$DEPLOYMENT.s2/var````
 1. copy the key
@@ -176,7 +178,9 @@ See  for more information on .profile
 
 ### Starting for the first time ###
 * MDS
+[Visit deploy MDS page for instructions.](https://github.com/pscedu/slash2/wiki/DocDeploy#mds)
 * Client
+[Visit SLASH2 mount page for instructions.](https://github.com/pscedu/slash2/wiki/DocDeploy#the-slash2-client-service-mount_slash)
 * IOS
 1. Edit the profile file: /usr/local/slash2/pfl_daemon.cfg/local
 ````
