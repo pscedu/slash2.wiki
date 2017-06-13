@@ -172,7 +172,7 @@ See  for more information on .profile
 1. copy the key
 ````cp authbuf.key /usr/local/slash2/$DEPLOYMENT.s2/var````
 1. keep it secret with permissions
-````chmod 400 /usr/local/slash2/$DEPLOYMENT.s2/authbuf.key````
+````chmod 400 /usr/local/slash2/$DEPLOYMENT.s2/var/authbuf.key````
 
 ### Starting for the first time ###
 * MDS
