@@ -44,13 +44,13 @@ SLASH2 has been known to build on Ubuntu LTS 16.04 and Red Hat / Centos Enterpri
 * openssl-devel
 * protobuf
 * scons 
-* scons-devel
+* scons-devel (Ubuntu only)
 * sqlite
 * sqlite-devel
 
 #### Red Hat / Centos #### 
 
-````yum install automake byacc flex fuse fuse-devel fuse-libs gcc libacl libacl-devel libaio libaio-devel libgcrypt libgcrypt-devel ncurses ncurses-devel openssl openssl-devel protobuf scons scons-devel sqlite sqlite-devel````
+````yum install automake byacc flex fuse fuse-devel fuse-libs gcc libacl libacl-devel libaio libaio-devel libgcrypt libgcrypt-devel ncurses ncurses-devel openssl openssl-devel protobuf scons sqlite sqlite-devel````
 
 #### Ubuntu #####
 
