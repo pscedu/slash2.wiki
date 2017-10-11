@@ -161,33 +161,16 @@ XWFS
 
 ## 6.3.  SLASH2 Software Updates
 
-There is a tool to ease installation of SLASH2 software updates to
-SLASH2 deployments.
-The tool is called `src-upd` and is available from
-[PFL](https://github.com/pscedu/pfl).
-
-First, obtain a clone of PFL on the local machine you will managing
-the updates from (e.g. a workstation or laptop):
-
-	$ git clone https://github.com/pscedu/pfl psc-projects
-	$ cd psc-projects
-	$ make scm-fetch:src-upd
+To update an existing slash2 tree, cd to the directory (/local/src/p for example),
+then run 
+        $ git pull
+        $ make build
+        $ sudo make install
 
 And ensure you have any deployment configuration cloned locally as well.
 This example uses the `faux` deployment:
 
 	$ git clone ssh://local-git-server/g/inf.faux inf/faux
-
-When performing updates, ensure you have the latest updates pulled to
-your local clones:
-
-	$ make up
-
-Next, run `src-upd` and select the deployment and hosts that need to
-receive updates (or leave blank to specify all machines in the
-deployment):
-
-	$ ./src-upd faux
 
 New binaries should now be installed on each machine.
 The final procedure is to restart the services on each machine:
