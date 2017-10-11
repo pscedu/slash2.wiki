@@ -163,10 +163,11 @@ XWFS
 
 To update an existing slash2 tree, cd to the directory (/local/src/p for example),
 then run 
-        $ git pull
-        $ make build
-        $ sudo make install
-
+```
+        client$ git pull
+        client$ make build
+        client$ sudo make install
+```
 And ensure you have any deployment configuration cloned locally as well.
 This example uses the `faux` deployment:
 
