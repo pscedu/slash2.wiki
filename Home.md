@@ -59,7 +59,8 @@ varied and heterogeneous environments.
 
 More information is available in the
 [SLASH2 white paper](https://drive.google.com/a/psc.edu/file/d/1FRC5dODJFdqnBmVU05Uv0I8I6vby8oRl/view?usp=sharing).
-## (https://docs.google.com/document/d/1g7JIgczg-VkkDWxWLtKqaSvSenRAnW53_uOnefJendg/).
+
+## docs.google.com/document/d/1g7JIgczg-VkkDWxWLtKqaSvSenRAnW53_uOnefJendg/
 
 ## Technical System Architecture
 
